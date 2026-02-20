@@ -15,6 +15,7 @@ const dashboardRoutes = require('./modules/dashboard/dashboard.routes');
 // 👇 NOVAS ROTAS AQUI 👇
 const incidentRoutes = require('./modules/incidents/incident.routes');
 const exportRoutes = require('./modules/reports/export.routes');
+const attachmentRoutes = require('./modules/attachments/attachment.routes');
 
 // Importação do Middleware de Autenticação Global
 const authMiddleware = require('./middlewares/auth');
@@ -54,6 +55,7 @@ app.use('/api/dashboard', dashboardRoutes);
 // 👇 LIGANDO AS NOVAS FUNCIONALIDADES AQUI 👇
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/exports', exportRoutes);
+app.use('/api/attachments', attachmentRoutes);
 
 // Tratamento de Erros Global
 app.use((err, req, res, next) => {
