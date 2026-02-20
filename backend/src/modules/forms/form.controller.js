@@ -1,198 +1,136 @@
-// ============================================
-// CONTROLLER DE FORMULARIOS DINAMICOS
-// Arquivo: backend/src/modules/forms/form.controller.js
-// ============================================
+const { PrismaClient } = require('@prisma/client');
+const logger = require('../../utils/logger'); // Mantém o padrão de logs do legado
 
-const formService = require("./form.service");
-const { successResponse, errorResponse } = require("../../utils/helpers");
-const logger = require("../../utils/logger");
+const prisma = new PrismaClient();
 
-// --- FORMULARIOS ---
+const FormController = {
+  /**
+   * Cria um novo FormSchema com Seções e Campos (Transação Atómica)
+   */
+  async create(req, res) {
+    const { name, description, schema, styles, sections } = req.body;
+    const { tenantId } = req.user;
 
-async function listForms(req, res) {
-  try {
-    const result = await formService.listForms(req.user.tenantId, req.query);
-    return res.status(200).json(successResponse("Lista de formularios.", result));
-  } catch (error) {
-    logger.error("Erro ao listar formularios", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
+    try {
+      const result = await prisma.$transaction(async (tx) => {
+        // 1. Cria a base do Formulário
+        const formSchema = await tx.formSchema.create({
+          data: {
+            name,
+            description,
+            schema, // JSON bruto do FormBuilder
+            styles,
+            tenantId,
+            // Se houver seções e campos estruturados no body, cria-os aqui
+            sections: {
+              create: sections?.map(section => ({
+                name: section.name,
+                description: section.description,
+                sortOrder: section.sortOrder,
+                fields: {
+                  create: section.fields?.map(field => ({
+                    fieldKey: field.fieldKey,
+                    label: field.label,
+                    fieldType: field.fieldType,
+                    isRequired: field.isRequired,
+                    sortOrder: field.sortOrder,
+                    config: field.config
+                  }))
+                }
+              }))
+            }
+          },
+          include: {
+            sections: { include: { fields: true } }
+          }
+        });
+
+        // 2. Auditoria (Padrão legado)
+        await tx.auditLog.create({
+          data: {
+            userId: req.user.id,
+            action: 'CREATE_FORM_SCHEMA',
+            entity: 'FormSchema',
+            entityId: formSchema.id,
+            newData: formSchema,
+            ipAddress: req.auditData?.ip,
+            userAgent: req.auditData?.userAgent
+          }
+        });
+
+        return formSchema;
+      });
+
+      return res.status(201).json(result);
+    } catch (error) {
+      logger.error(`Erro ao criar esquema de formulário: ${error.message}`);
+      return res.status(400).json({ error: 'Erro ao processar criação do formulário.' });
+    }
+  },
+
+  /**
+   * Lista apenas os formulários da empresa (Tenant) logada
+   */
+  async list(req, res) {
+    try {
+      const forms = await prisma.formSchema.findMany({
+        where: { 
+          tenantId: req.tenantId,
+          isActive: true 
+        },
+        orderBy: { updatedAt: 'desc' }
+      });
+      return res.json(forms);
+    } catch (error) {
+      logger.error(`Erro ao listar formulários: ${error.message}`);
+      return res.status(500).json({ error: 'Erro ao procurar formulários.' });
+    }
+  },
+
+  /**
+   * Obtém os detalhes de um formulário específico com todos os campos
+   */
+  async getById(req, res) {
+    const { id } = req.params;
+    try {
+      const form = await prisma.formSchema.findFirst({
+        where: { 
+          id, 
+          tenantId: req.tenantId // Trava de segurança Multi-Tenant
+        },
+        include: {
+          sections: {
+            orderBy: { sortOrder: 'asc' },
+            include: {
+              fields: { orderBy: { sortOrder: 'asc' } }
+            }
+          }
+        }
+      });
+
+      if (!form) return res.status(404).json({ error: 'Formulário não encontrado.' });
+      
+      return res.json(form);
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao carregar detalhes do formulário.' });
+    }
+  },
+
+  /**
+   * Desativa um formulário (Soft Delete)
+   */
+  async delete(req, res) {
+    const { id } = req.params;
+    try {
+      await prisma.formSchema.updateMany({
+        where: { id, tenantId: req.tenantId },
+        data: { isActive: false }
+      });
+      return res.status(204).send();
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao desativar formulário.' });
+    }
   }
-}
-
-async function getFormById(req, res) {
-  try {
-    const result = await formService.getFormById(req.user.tenantId, req.params.id);
-    if (!result.success) return res.status(404).json(errorResponse(result.message));
-    return res.status(200).json(successResponse("Formulario encontrado.", result.data));
-  } catch (error) {
-    logger.error("Erro ao buscar formulario", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function createForm(req, res) {
-  try {
-    const result = await formService.createForm(req.user.tenantId, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(201).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao criar formulario", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function updateForm(req, res) {
-  try {
-    const result = await formService.updateForm(req.user.tenantId, req.params.id, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao editar formulario", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function deleteForm(req, res) {
-  try {
-    const result = await formService.deleteForm(req.user.tenantId, req.params.id, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message));
-  } catch (error) {
-    logger.error("Erro ao deletar formulario", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function duplicateForm(req, res) {
-  try {
-    const { newName } = req.body;
-    const result = await formService.duplicateForm(req.user.tenantId, req.params.id, newName, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(201).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao duplicar formulario", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-// --- SECOES ---
-
-async function createSection(req, res) {
-  try {
-    const result = await formService.createSection(req.user.tenantId, req.params.formId, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(201).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao criar secao", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function updateSection(req, res) {
-  try {
-    const result = await formService.updateSection(req.user.tenantId, req.params.id, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao editar secao", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function deleteSection(req, res) {
-  try {
-    const result = await formService.deleteSection(req.user.tenantId, req.params.id, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message));
-  } catch (error) {
-    logger.error("Erro ao deletar secao", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-// --- CAMPOS ---
-
-async function createField(req, res) {
-  try {
-    const result = await formService.createField(req.user.tenantId, req.params.formId, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(201).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao criar campo", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function updateField(req, res) {
-  try {
-    const result = await formService.updateField(req.user.tenantId, req.params.id, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao editar campo", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function deleteField(req, res) {
-  try {
-    const result = await formService.deleteField(req.user.tenantId, req.params.id, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message));
-  } catch (error) {
-    logger.error("Erro ao deletar campo", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function reorderFields(req, res) {
-  try {
-    const result = await formService.reorderFields(req.user.tenantId, req.params.formId, req.body.fieldOrders, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message));
-  } catch (error) {
-    logger.error("Erro ao reordenar campos", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-// --- TEMPLATES ---
-
-async function listTemplates(req, res) {
-  try {
-    const result = await formService.listTemplates(req.user.tenantId, req.query);
-    return res.status(200).json(successResponse("Lista de templates.", result));
-  } catch (error) {
-    logger.error("Erro ao listar templates", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function createTemplate(req, res) {
-  try {
-    const result = await formService.createTemplate(req.user.tenantId, req.body, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(201).json(successResponse(result.message, result.data));
-  } catch (error) {
-    logger.error("Erro ao criar template", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-async function deleteTemplate(req, res) {
-  try {
-    const result = await formService.deleteTemplate(req.user.tenantId, req.params.id, req.user.id);
-    if (!result.success) return res.status(400).json(errorResponse(result.message));
-    return res.status(200).json(successResponse(result.message));
-  } catch (error) {
-    logger.error("Erro ao deletar template", { error: error.message });
-    return res.status(500).json(errorResponse("Erro interno."));
-  }
-}
-
-module.exports = {
-  listForms, getFormById, createForm, updateForm, deleteForm, duplicateForm,
-  createSection, updateSection, deleteSection,
-  createField, updateField, deleteField, reorderFields,
-  listTemplates, createTemplate, deleteTemplate,
 };
+
+module.exports = FormController;

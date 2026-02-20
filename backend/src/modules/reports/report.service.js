@@ -48,7 +48,7 @@ async function generateExcelReport(tenantId, query) {
         stageEvaluations: {
           where: { deletedAt: null },
           include: {
-            evaluator: { select: { fullName: true, role: true } },
+            suppliesUser: { select: { fullName: true, role: true } },
           },
         },
         incidents: true,
@@ -229,7 +229,7 @@ async function generateRecordPDF(tenantId, recordId) {
           where: { deletedAt: null },
           orderBy: { createdAt: "asc" },
           include: {
-            evaluator: { select: { fullName: true, role: true } },
+            suppliesUser: { select: { fullName: true, role: true } },
           },
         },
         comments: {
@@ -310,7 +310,7 @@ async function generateRecordPDF(tenantId, recordId) {
       doc.moveDown(0.3);
 
       doc.fontSize(10).font("Helvetica");
-      doc.text("Avaliador: " + (stageEval.evaluator ? stageEval.evaluator.fullName : "N/A"));
+      doc.text("Avaliador: " + (stageEval.suppliesUser ? stageEval.suppliesUser.fullName : "N/A"));
       doc.text("Data: " + formatDateTimeBR(stageEval.completedAt || stageEval.createdAt));
 
       if (stageEval.averageScore !== null) {

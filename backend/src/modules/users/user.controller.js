@@ -1,225 +1,140 @@
-// ============================================
-// CONTROLLER DE USUARIOS
-// Arquivo: backend/src/modules/users/user.controller.js
-//
-// Recebe requisicoes HTTP e chama o user.service.
-// Apenas ADMIN pode acessar estas rotas.
-//
-//   GET    /api/users            -> listar
-//   GET    /api/users/:id        -> buscar por ID
-//   POST   /api/users            -> criar
-//   PUT    /api/users/:id        -> editar
-//   DELETE /api/users/:id        -> desativar
-//   POST   /api/users/:id/reset  -> resetar senha
-//   POST   /api/users/:id/unlock -> desbloquear conta
-// ============================================
+const { PrismaClient } = require('@prisma/client');
+const bcrypt = require('bcryptjs');
+const logger = require('../../utils/logger'); // Mantém o padrão de logs do legado
 
-const userService = require("./user.service");
-const { successResponse, errorResponse } = require("../../utils/helpers");
-const logger = require("../../utils/logger");
+const prisma = new PrismaClient();
 
-// ============================================
-// 1. LISTAR USUARIOS
-// GET /api/users?page=1&limit=20&role=ADMIN&search=joao
-// ============================================
-async function listUsers(req, res) {
-  try {
-    const result = await userService.listUsers(
-      req.user.tenantId,
-      req.query
-    );
-
-    return res.status(200).json(
-      successResponse("Lista de usuarios.", result)
-    );
-  } catch (error) {
-    logger.error("Erro ao listar usuarios", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao listar usuarios.")
-    );
-  }
-}
-
-// ============================================
-// 2. BUSCAR USUARIO POR ID
-// GET /api/users/:id
-// ============================================
-async function getUserById(req, res) {
-  try {
-    const result = await userService.getUserById(
-      req.user.tenantId,
-      req.params.id
-    );
-
-    if (!result.success) {
-      return res.status(404).json(errorResponse(result.message));
+const UserController = {
+  /**
+   * Lista todos os usuários do Tenant atual
+   */
+  async list(req, res) {
+    try {
+      const users = await prisma.user.findMany({
+        where: { 
+          tenantId: req.tenantId,
+          deletedAt: null 
+        },
+        include: {
+          department: true,
+          managedDepartments: {
+            include: { department: true }
+          }
+        },
+        orderBy: { fullName: 'asc' }
+      });
+      return res.json(users);
+    } catch (error) {
+      logger.error(`Erro ao listar usuários: ${error.message}`);
+      return res.status(500).json({ error: 'Erro ao listar usuários.' });
     }
+  },
 
-    return res.status(200).json(
-      successResponse("Usuario encontrado.", result.data)
-    );
-  } catch (error) {
-    logger.error("Erro ao buscar usuario", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao buscar usuario.")
-    );
-  }
-}
+  /**
+   * Cria ou Atualiza um usuário com Escopo de Departamentos
+   */
+  async save(req, res) {
+    const { id } = req.params; // Se vier ID, é edição. Se não, é criação.
+    const { 
+      username, 
+      fullName, 
+      email, 
+      password, 
+      departmentId, 
+      systemRole, 
+      managedDepartments // Array de IDs de departamentos
+    } = req.body;
+    
+    const tenantId = req.tenantId;
 
-// ============================================
-// 3. CRIAR USUARIO
-// POST /api/users
-// Body: { username, password, fullName, email, role }
-// ============================================
-async function createUser(req, res) {
-  try {
-    const result = await userService.createUser(
-      req.user.tenantId,
-      req.body,
-      req.user.id
-    );
+    try {
+      const result = await prisma.$transaction(async (tx) => {
+        let user;
 
-    if (!result.success) {
-      return res.status(400).json(errorResponse(result.message));
+        const userData = {
+          username,
+          fullName,
+          email,
+          departmentId,
+          systemRole,
+          tenantId,
+          isActive: true
+        };
+
+        // Se houver senha, faz o hash (Segurança do legado)
+        if (password) {
+          userData.passwordHash = await bcrypt.hash(password, 10);
+        }
+
+        if (id) {
+          // 1. Atualiza dados básicos do usuário
+          user = await tx.user.update({
+            where: { id, tenantId },
+            data: userData
+          });
+
+          // 2. Limpa o escopo antigo de departamentos gerenciados
+          await tx.userDepartmentScope.deleteMany({
+            where: { userId: id }
+          });
+        } else {
+          // Cria novo usuário
+          user = await tx.user.create({
+            data: userData
+          });
+        }
+
+        // 3. Cria o novo escopo de departamentos (Gerente ADM / Acessos extras)
+        if (managedDepartments && managedDepartments.length > 0) {
+          await tx.userDepartmentScope.createMany({
+            data: managedDepartments.map(deptId => ({
+              userId: user.id,
+              departmentId: deptId
+            }))
+          });
+        }
+
+        // 4. Auditoria (Mantendo padrão do sistema legado)
+        await tx.auditLog.create({
+          data: {
+            userId: req.user.id,
+            action: id ? 'UPDATE_USER' : 'CREATE_USER',
+            entity: 'User',
+            entityId: user.id,
+            newData: user,
+            ipAddress: req.auditData?.ip,
+            userAgent: req.auditData?.userAgent
+          }
+        });
+
+        return user;
+      });
+
+      return res.status(id ? 200 : 201).json(result);
+    } catch (error) {
+      logger.error(`Erro ao salvar usuário: ${error.message}`);
+      return res.status(400).json({ error: 'Erro ao processar solicitação de usuário.' });
     }
+  },
 
-    return res.status(201).json(
-      successResponse(result.message, result.data)
-    );
-  } catch (error) {
-    logger.error("Erro ao criar usuario", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao criar usuario.")
-    );
-  }
-}
-
-// ============================================
-// 4. EDITAR USUARIO
-// PUT /api/users/:id
-// Body: { fullName, email, role, isActive, username }
-// ============================================
-async function updateUser(req, res) {
-  try {
-    const result = await userService.updateUser(
-      req.user.tenantId,
-      req.params.id,
-      req.body,
-      req.user.id
-    );
-
-    if (!result.success) {
-      return res.status(400).json(errorResponse(result.message));
+  /**
+   * Desativa um usuário (Soft Delete)
+   */
+  async delete(req, res) {
+    const { id } = req.params;
+    try {
+      await prisma.user.update({
+        where: { id, tenantId: req.tenantId },
+        data: { 
+          isActive: false,
+          deletedAt: new Date() 
+        }
+      });
+      return res.status(204).send();
+    } catch (error) {
+      return res.status(500).json({ error: 'Erro ao desativar usuário.' });
     }
-
-    return res.status(200).json(
-      successResponse(result.message, result.data)
-    );
-  } catch (error) {
-    logger.error("Erro ao editar usuario", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao editar usuario.")
-    );
   }
-}
-
-// ============================================
-// 5. DESATIVAR USUARIO (Soft Delete)
-// DELETE /api/users/:id
-// ============================================
-async function deleteUser(req, res) {
-  try {
-    const result = await userService.deleteUser(
-      req.user.tenantId,
-      req.params.id,
-      req.user.id
-    );
-
-    if (!result.success) {
-      return res.status(400).json(errorResponse(result.message));
-    }
-
-    return res.status(200).json(
-      successResponse(result.message)
-    );
-  } catch (error) {
-    logger.error("Erro ao desativar usuario", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao desativar usuario.")
-    );
-  }
-}
-
-// ============================================
-// 6. RESETAR SENHA
-// POST /api/users/:id/reset
-// Body: { newPassword }
-// ============================================
-async function resetPassword(req, res) {
-  try {
-    const { newPassword } = req.body;
-
-    if (!newPassword) {
-      return res.status(400).json(
-        errorResponse("Informe a nova senha.")
-      );
-    }
-
-    const result = await userService.resetPassword(
-      req.user.tenantId,
-      req.params.id,
-      newPassword,
-      req.user.id
-    );
-
-    if (!result.success) {
-      return res.status(400).json(errorResponse(result.message));
-    }
-
-    return res.status(200).json(
-      successResponse(result.message)
-    );
-  } catch (error) {
-    logger.error("Erro ao resetar senha", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao resetar senha.")
-    );
-  }
-}
-
-// ============================================
-// 7. DESBLOQUEAR CONTA
-// POST /api/users/:id/unlock
-// ============================================
-async function unlockUser(req, res) {
-  try {
-    const result = await userService.unlockUser(
-      req.user.tenantId,
-      req.params.id,
-      req.user.id
-    );
-
-    if (!result.success) {
-      return res.status(400).json(errorResponse(result.message));
-    }
-
-    return res.status(200).json(
-      successResponse(result.message)
-    );
-  } catch (error) {
-    logger.error("Erro ao desbloquear usuario", { error: error.message });
-    return res.status(500).json(
-      errorResponse("Erro interno ao desbloquear usuario.")
-    );
-  }
-}
-
-module.exports = {
-  listUsers,
-  getUserById,
-  createUser,
-  updateUser,
-  deleteUser,
-  resetPassword,
-  unlockUser,
 };
+
+module.exports = UserController;

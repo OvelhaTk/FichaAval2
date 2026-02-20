@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import api from "../api/axios";
@@ -6,12 +6,17 @@ import toast from "react-hot-toast";
 import {
   FiPlusCircle, FiSearch, FiTruck, FiClipboard, FiCalendar,
   FiFileText, FiCheckCircle, FiArrowLeft, FiAlertTriangle, FiLoader,
-  FiX, FiCopy,
+  FiX, FiCopy, FiUserPlus
 } from "react-icons/fi";
 
 function todayDate() {
   var d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function formatCnpjExibition(c) {
+  if (!c || c.length !== 14) return c || "-";
+  return c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5");
 }
 
 function NewEvaluationPage() {
@@ -24,106 +29,161 @@ function NewEvaluationPage() {
   var [selectedSupplier, setSelectedSupplier] = useState(null);
   var [showSupplierList, setShowSupplierList] = useState(false);
 
+  // Dados da NF
   var [invoiceNumber, setInvoiceNumber] = useState("");
   var [deliveryDate, setDeliveryDate] = useState(todayDate());
   var [purchaseOrder, setPurchaseOrder] = useState("");
   var [contractReference, setContractReference] = useState("");
 
+  // Modais e Alertas
   var [duplicateWarning, setDuplicateWarning] = useState(null);
   var [duplicateJustification, setDuplicateJustification] = useState("");
   var [showDuplicateModal, setShowDuplicateModal] = useState(false);
+  var [showPromptModal, setShowPromptModal] = useState(false);
+  var [showQuickCreateModal, setShowQuickCreateModal] = useState(false);
+  
+  // Cadastro Rápido
+  var [newSupplierData, setNewSupplierData] = useState({ cnpj: "", legalName: "", city: "", state: "", address: "", zipCode: "" });
+  
   var [saving, setSaving] = useState(false);
+  var searchTimeoutRef = useRef(null);
 
-  // Buscar fornecedores ao digitar
-  useEffect(function() {
-    if (supplierSearch.length < 2) {
+  // ============================================
+  // BUSCA DE FORNECEDORES (CORRIGIDA)
+  // ============================================
+  
+  function handleSearchChange(e) {
+    var rawValue = e.target.value;
+    setSupplierSearch(rawValue);
+    var numericOnly = rawValue.replace(/\D/g, "");
+
+    if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
+    
+    if (rawValue.length < 3) {
       setSuppliers([]);
+      setShowSupplierList(false);
       return;
     }
-    var timer = setTimeout(function() {
-      searchSuppliers(supplierSearch);
-    }, 400);
-    return function() { clearTimeout(timer); };
-  }, [supplierSearch]);
 
-  async function searchSuppliers(term) {
-    setLoadingSuppliers(true);
-    try {
-      var res = await api.get("/suppliers?search=" + encodeURIComponent(term) + "&limit=10");
-      var data = res.data && res.data.data ? res.data.data : {};
-      setSuppliers(data.data || []);
-      setShowSupplierList(true);
-    } catch (error) {
-      // silencioso
-    }
-    setLoadingSuppliers(false);
+    searchTimeoutRef.current = setTimeout(async function() {
+      setLoadingSuppliers(true);
+      try {
+        // Busca enviando tanto o texto quanto o número limpo
+        var term = numericOnly.length >= 11 ? numericOnly : rawValue;
+        var res = await api.get("/suppliers?search=" + encodeURIComponent(term) + "&limit=10");
+        
+        var found = (res.data && res.data.data && res.data.data.data) ? res.data.data.data : [];
+        setSuppliers(found);
+        setShowSupplierList(true);
+
+        // Se digitou CNPJ completo e não existe no banco local
+        if (numericOnly.length === 14 && found.length === 0) {
+          setShowSupplierList(false);
+          setNewSupplierData({ cnpj: numericOnly, legalName: "", city: "", state: "", address: "", zipCode: "" });
+          setShowPromptModal(true);
+        }
+      } catch (error) { console.error("Erro na busca", error); }
+      setLoadingSuppliers(false);
+    }, 500);
   }
 
   function selectSupplier(supplier) {
     setSelectedSupplier(supplier);
-    setSupplierSearch(supplier.legalName);
+    setSupplierSearch("");
     setShowSupplierList(false);
     setDuplicateWarning(null);
-    setDuplicateJustification("");
   }
 
-  // Verificar duplicidade ao digitar NF
-  useEffect(function() {
-    if (!selectedSupplier || !invoiceNumber || invoiceNumber.length < 2) {
-      setDuplicateWarning(null);
-      return;
+  // ============================================
+  // AUTO-CADASTRO (BUSCA NAS APIs EXTERNAS)
+  // ============================================
+
+  async function handlePromptYes() {
+    setShowPromptModal(false);
+    var toastId = toast.loading("Consultando Receita Federal e APIs...");
+    setSaving(true);
+
+    try {
+      // Chama o serviço de busca de CNPJ do backend que consulta as 5 APIs
+      var resCnpj = await api.get("/suppliers/cnpj/" + newSupplierData.cnpj);
+      var apiData = (resCnpj.data && resCnpj.data.data && resCnpj.data.data.supplier) ? resCnpj.data.data.supplier : null;
+
+      if (apiData && apiData.legalName) {
+        // Cadastro automático com os dados retornados
+        var resCreate = await api.post("/suppliers", {
+          cnpj: newSupplierData.cnpj,
+          legalName: apiData.legalName,
+          tradeName: apiData.tradeName || null,
+          address: apiData.address || null,
+          city: apiData.city || null,
+          state: apiData.state || null,
+          zipCode: apiData.zipCode || null,
+          isActive: true
+        });
+
+        if (resCreate.data && resCreate.data.data) {
+          toast.success("Fornecedor cadastrado com sucesso!", { id: toastId });
+          selectSupplier(resCreate.data.data);
+          setSaving(false);
+          return;
+        }
+      }
+      throw new Error("Dados não encontrados");
+    } catch (error) {
+      toast.error("Não foi possível cadastrar automaticamente. Preencha manualmente.", { id: toastId });
+      setShowQuickCreateModal(true);
     }
-    var timer = setTimeout(function() {
-      checkDuplicate();
+    setSaving(false);
+  }
+
+  async function handleQuickSaveSupplier() {
+    if (!newSupplierData.legalName.trim()) { toast.error("Razão Social é obrigatória."); return; }
+    setSaving(true);
+    try {
+      var res = await api.post("/suppliers", newSupplierData);
+      toast.success("Fornecedor cadastrado!");
+      setShowQuickCreateModal(false);
+      selectSupplier(res.data.data);
+    } catch (error) { toast.error("Erro ao salvar fornecedor."); }
+    setSaving(false);
+  }
+
+  // ============================================
+  // VERIFICAÇÃO DE DUPLICIDADE (CNPJ + NF)
+  // ============================================
+
+  useEffect(function() {
+    if (!selectedSupplier || !invoiceNumber) return;
+    var timer = setTimeout(async function() {
+      try {
+        var res = await api.post("/suppliers/check-duplicate", { 
+          cnpj: selectedSupplier.cnpj, 
+          invoiceNumber: invoiceNumber 
+        });
+        if (res.data && res.data.data && res.data.data.isDuplicate) {
+          setDuplicateWarning(res.data.data);
+        } else {
+          setDuplicateWarning(null);
+        }
+      } catch (e) {}
     }, 600);
     return function() { clearTimeout(timer); };
   }, [invoiceNumber, selectedSupplier]);
 
-  async function checkDuplicate() {
-    if (!selectedSupplier) return;
-    try {
-      var res = await api.post("/suppliers/check-duplicate", {
-        cnpj: selectedSupplier.cnpj,
-        invoiceNumber: invoiceNumber,
-      });
-      var data = res.data && res.data.data ? res.data.data : {};
-      if (data.isDuplicate) {
-        setDuplicateWarning(data);
-      } else {
-        setDuplicateWarning(null);
-        setDuplicateJustification("");
-      }
-    } catch (error) {
-      // silencioso
-    }
-  }
+  // ============================================
+  // FINALIZAR CRIAÇÃO
+  // ============================================
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (!selectedSupplier) { toast.error("Selecione um fornecedor."); return; }
+    if (!invoiceNumber.trim()) { toast.error("Informe o número da Nota Fiscal."); return; }
 
-    if (!selectedSupplier) {
-      toast.error("Selecione um fornecedor.");
-      return;
-    }
-    if (!invoiceNumber.trim()) {
-      toast.error("Informe o numero da nota fiscal.");
-      return;
-    }
-    if (!deliveryDate) {
-      toast.error("Informe a data de entrega.");
-      return;
-    }
-
-    // Se tem duplicata, abrir modal para pedir justificativa
-    if (duplicateWarning && duplicateWarning.isDuplicate && !duplicateJustification.trim()) {
+    if (duplicateWarning && !duplicateJustification.trim()) {
       setShowDuplicateModal(true);
       return;
     }
-
-    await createEvaluation();
-  }
-
-  async function createEvaluation() {
+    
     setSaving(true);
     try {
       var body = {
@@ -131,274 +191,161 @@ function NewEvaluationPage() {
         invoiceNumber: invoiceNumber.trim(),
         deliveryDate: deliveryDate,
         purchaseOrder: purchaseOrder.trim() || null,
-        contractReference: contractReference.trim() || null,
+        contractReference: duplicateWarning ? "[DUPLICADA] " + duplicateJustification : contractReference
       };
-
-      // Se for duplicata, adicionar justificativa ao pedido de compra como referencia
-      if (duplicateWarning && duplicateWarning.isDuplicate && duplicateJustification.trim()) {
-        body.contractReference = (body.contractReference ? body.contractReference + " | " : "") + "[DUPLICADA] " + duplicateJustification.trim();
-      }
-
       var res = await api.post("/evaluations", body);
-      toast.success("Avaliacao criada com sucesso!");
-      setShowDuplicateModal(false);
-      var newId = res.data && res.data.data ? res.data.data.id : null;
-      if (newId) {
-        navigate("/evaluations/" + newId);
-      } else {
-        navigate("/evaluations");
-      }
+      toast.success("Avaliação iniciada com sucesso!");
+      navigate("/evaluations/" + res.data.data.id);
     } catch (error) {
-      var msg = error.response && error.response.data ? error.response.data.message : "Erro ao criar avaliacao.";
-      toast.error(msg);
+      toast.error(error.response?.data?.message || "Erro ao criar avaliação.");
     }
     setSaving(false);
-  }
-
-  function handleDuplicateConfirm() {
-    if (!duplicateJustification.trim() || duplicateJustification.trim().length < 10) {
-      toast.error("Justificativa deve ter pelo menos 10 caracteres.");
-      return;
-    }
-    setShowDuplicateModal(false);
-    createEvaluation();
   }
 
   if (!isAdmin && !isSupplies) {
     return (
       <div className="card text-center py-16">
         <FiAlertTriangle size={48} className="text-warning mx-auto mb-4" />
-        <p style={{ color: "var(--text-secondary)" }}>Apenas Suprimentos e Admin podem criar avaliacoes.</p>
+        <p>Acesso negado. Apenas Suprimentos podem iniciar avaliações.</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      {/* Header */}
+    <div className="max-w-4xl mx-auto space-y-6 pb-20">
       <div className="flex items-center gap-4">
-        <button onClick={function() { navigate(-1); }} className="btn-ghost p-2">
-          <FiArrowLeft size={20} />
-        </button>
+        <button type="button" onClick={() => navigate(-1)} className="btn-ghost p-2"><FiArrowLeft size={20} /></button>
         <div>
-          <h1 className="page-title flex items-center gap-3">
-            <FiPlusCircle size={28} style={{ color: "var(--color-primary)" }} />
-            Nova Avaliacao
-          </h1>
-          <p className="page-subtitle">Crie um novo registro de avaliacao de fornecedor</p>
+          <h1 className="page-title">Nova Avaliação</h1>
+          <p className="page-subtitle">Inicie o processo de recebimento</p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Selecionar Fornecedor */}
-        <div className="card">
-          <h2 className="text-sm font-bold mb-4 flex items-center gap-2" style={{ color: "var(--text-primary)" }}>
-            <FiTruck size={18} style={{ color: "var(--color-primary)" }} />
-            Fornecedor *
-          </h2>
-
+        {/* CARD: FORNECEDOR */}
+        <div className="card border-l-4 border-primary shadow-sm">
+          <h2 className="text-sm font-bold mb-4 flex items-center gap-2"><FiTruck className="text-primary" /> Fornecedor</h2>
+          
           {selectedSupplier ? (
-            <div className="flex items-center justify-between p-3 rounded-lg" style={{ backgroundColor: "var(--bg-hover)" }}>
+            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg flex justify-between items-center border border-gray-200 dark:border-gray-700">
               <div>
-                <p className="font-medium" style={{ color: "var(--text-primary)" }}>{selectedSupplier.legalName}</p>
-                <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                  {selectedSupplier.cnpjFormatted || selectedSupplier.cnpj}
-                  {selectedSupplier.city ? " | " + selectedSupplier.city + "/" + (selectedSupplier.state || "") : ""}
-                </p>
+                <p className="font-bold text-lg">{selectedSupplier.legalName}</p>
+                <p className="text-sm text-gray-500">CNPJ: {formatCnpjExibition(selectedSupplier.cnpj)}</p>
+                {selectedSupplier.city && <p className="text-xs text-gray-400">{selectedSupplier.city}/{selectedSupplier.state}</p>}
               </div>
-              <button type="button" onClick={function() { setSelectedSupplier(null); setSupplierSearch(""); setDuplicateWarning(null); }} className="btn-ghost text-sm">
-                Trocar
-              </button>
+              <button type="button" onClick={() => setSelectedSupplier(null)} className="btn-secondary text-xs px-3">Trocar</button>
             </div>
           ) : (
             <div className="relative">
-              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} size={18} />
+              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
                 value={supplierSearch}
-                onChange={function(e) { setSupplierSearch(e.target.value); }}
-                className="input-field pl-10"
-                placeholder="Digite o nome ou CNPJ do fornecedor..."
+                onChange={handleSearchChange}
+                className="input-field pl-10 py-3 text-lg"
+                placeholder="Digite o CNPJ do fornecedor..."
                 autoFocus
               />
-              {loadingSuppliers && (
-                <FiLoader className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin" style={{ color: "var(--text-muted)" }} size={18} />
-              )}
-
+              {loadingSuppliers && <FiLoader className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-gray-400" />}
+              
               {showSupplierList && suppliers.length > 0 && (
-                <div className="absolute z-10 w-full mt-1 max-h-60 overflow-y-auto dropdown-menu">
-                  {suppliers.map(function(s) {
-                    return (
-                      <button key={s.id} type="button" onClick={function() { selectSupplier(s); }} className="dropdown-item w-full text-left">
-                        <div>
-                          <p className="text-sm font-medium">{s.legalName}</p>
-                          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                            {s.cnpjFormatted} {s.city ? " | " + s.city + "/" + s.state : ""}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {showSupplierList && suppliers.length === 0 && supplierSearch.length >= 2 && !loadingSuppliers && (
-                <div className="absolute z-10 w-full mt-1 dropdown-menu p-4 text-center">
-                  <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-                    Nenhum fornecedor encontrado.{" "}
-                    <button type="button" onClick={function() { navigate("/suppliers"); }} style={{ color: "var(--color-primary)" }} className="underline">Cadastrar novo</button>
-                  </p>
+                <div className="absolute z-20 w-full mt-1 bg-white dark:bg-gray-800 border rounded shadow-2xl max-h-60 overflow-y-auto">
+                  {suppliers.map(s => (
+                    <button key={s.id} type="button" onClick={() => selectSupplier(s)} className="w-full text-left p-4 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700">
+                      <p className="font-bold">{s.legalName}</p>
+                      <p className="text-xs text-gray-500">{formatCnpjExibition(s.cnpj)}</p>
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
           )}
         </div>
 
-        {/* Dados da Nota Fiscal */}
-        <div className="card">
-          <h2 className="text-sm font-bold mb-4 flex items-center gap-2" style={{ color: "var(--text-primary)" }}>
-            <FiFileText size={18} style={{ color: "var(--color-primary)" }} />
-            Dados da Nota Fiscal
-          </h2>
-
+        {/* CARD: DADOS DA NOTA FISCAL */}
+        <div className="card shadow-sm">
+          <h2 className="text-sm font-bold mb-4 flex items-center gap-2"><FiFileText className="text-primary" /> Dados do Documento</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="label-field">Numero da NF *</label>
-              <input
-                type="text"
-                value={invoiceNumber}
-                onChange={function(e) { setInvoiceNumber(e.target.value); }}
-                className="input-field text-lg font-bold"
-                placeholder="Ex: NF-001234"
-                style={{ fontSize: "1.1rem" }}
-              />
+              <label className="label-field">Número da Nota Fiscal *</label>
+              <input type="text" value={invoiceNumber} onChange={e => setInvoiceNumber(e.target.value)} className="input-field text-xl font-bold" placeholder="000.000.000" />
             </div>
             <div>
-              <label className="label-field">Data de Chegada *</label>
-              <input
-                type="date"
-                value={deliveryDate}
-                onChange={function(e) { setDeliveryDate(e.target.value); }}
-                className="input-field"
-              />
-              <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>Preenchido automaticamente com a data de hoje</p>
+              <label className="label-field">Data de Recebimento</label>
+              <input type="date" value={deliveryDate} onChange={e => setDeliveryDate(e.target.value)} className="input-field" />
             </div>
             <div>
-              <label className="label-field">Pedido de Compra</label>
-              <input
-                type="text"
-                value={purchaseOrder}
-                onChange={function(e) { setPurchaseOrder(e.target.value); }}
-                className="input-field"
-                placeholder="Ex: PO-5678 (opcional)"
-              />
-            </div>
-            <div className="md:col-span-2">
-              <label className="label-field">Referencia de Contrato</label>
-              <input
-                type="text"
-                value={contractReference}
-                onChange={function(e) { setContractReference(e.target.value); }}
-                className="input-field"
-                placeholder="Ex: CT-9012 (opcional)"
-              />
+              <label className="label-field">Pedido de Compra (PO)</label>
+              <input type="text" value={purchaseOrder} onChange={e => setPurchaseOrder(e.target.value)} className="input-field" placeholder="Opcional" />
             </div>
           </div>
 
-          {/* Alerta de duplicidade (visual bonito, sem alert do navegador) */}
-          {duplicateWarning && duplicateWarning.isDuplicate && (
-            <div className="mt-4 p-4 rounded-xl border-2 border-yellow-400 dark:border-yellow-600" style={{ backgroundColor: "var(--bg-hover)" }}>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-yellow-100 dark:bg-yellow-900/40 flex items-center justify-center flex-shrink-0">
-                  <FiCopy size={20} className="text-yellow-600 dark:text-yellow-400" />
-                </div>
-                <div className="flex-1">
-                  <p className="font-bold text-yellow-800 dark:text-yellow-300">
-                    NF Duplicada Detectada
-                  </p>
-                  <p className="text-sm mt-1 text-yellow-700 dark:text-yellow-400">
-                    Ja existe um registro com esta NF para este fornecedor.
-                    {duplicateWarning.existingRecord && (
-                      <span> Status atual: <strong>{duplicateWarning.existingRecord.status}</strong></span>
-                    )}
-                  </p>
-                  <p className="text-xs mt-2 text-yellow-600 dark:text-yellow-500">
-                    Voce ainda pode criar esta avaliacao, mas sera necessario informar uma justificativa.
-                  </p>
-                </div>
-              </div>
+          {duplicateWarning && (
+            <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg flex gap-3">
+              <FiAlertTriangle className="text-yellow-600 shrink-0" size={20} />
+              <p className="text-sm text-yellow-700">Atenção: Já existe um registro para esta NF e Fornecedor. Uma justificativa será solicitada ao salvar.</p>
             </div>
           )}
         </div>
 
-        {/* Botoes */}
-        <div className="flex items-center justify-between">
-          <button type="button" onClick={function() { navigate(-1); }} className="btn-secondary">
-            Cancelar
-          </button>
-          <button type="submit" disabled={saving || !selectedSupplier} className="btn-primary flex items-center gap-2 py-3 px-6">
-            {saving ? (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-            ) : (
-              <FiCheckCircle size={18} />
-            )}
-            {saving ? "Criando..." : "Criar Avaliacao"}
-          </button>
-        </div>
+        <button type="submit" disabled={saving || !selectedSupplier} className="btn-primary w-full py-4 flex justify-center items-center gap-2 text-lg font-bold shadow-lg">
+          {saving ? <FiLoader className="animate-spin" /> : <FiCheckCircle />}
+          {saving ? "Processando..." : "Iniciar Avaliação"}
+        </button>
       </form>
 
-      {/* MODAL DE JUSTIFICATIVA (substitui o window.confirm) */}
+      {/* MODAL: PROMPT CADASTRAR NOVO */}
+      {showPromptModal && (
+        <div className="modal-overlay">
+          <div className="modal-content max-w-sm p-6 text-center">
+            <FiUserPlus size={48} className="text-primary mx-auto mb-4" />
+            <h2 className="font-bold text-xl mb-2">Fornecedor não cadastrado</h2>
+            <p className="text-sm text-gray-500 mb-6">O CNPJ {formatCnpjExibition(newSupplierData.cnpj)} não foi encontrado. Deseja realizar a busca automática e cadastrar?</p>
+            <div className="flex gap-3">
+              <button onClick={() => {setShowPromptModal(false); setSupplierSearch("");}} className="btn-secondary flex-1">Não</button>
+              <button onClick={handlePromptYes} className="btn-primary flex-1">Sim, Buscar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: CADASTRO MANUAL (FALLBACK) */}
+      {showQuickCreateModal && (
+        <div className="modal-overlay">
+          <div className="modal-content max-w-md p-6">
+            <h2 className="font-bold text-lg mb-4">Cadastro de Fornecedor</h2>
+            <div className="space-y-4">
+              <div><label className="label-field text-xs">CNPJ</label><input type="text" value={formatCnpjExibition(newSupplierData.cnpj)} disabled className="input-field bg-gray-100" /></div>
+              <div><label className="label-field">Razão Social *</label><input type="text" value={newSupplierData.legalName} onChange={e => setNewSupplierData({...newSupplierData, legalName: e.target.value})} className="input-field" /></div>
+              <div className="grid grid-cols-2 gap-4">
+                <div><label className="label-field">Cidade</label><input type="text" value={newSupplierData.city} onChange={e => setNewSupplierData({...newSupplierData, city: e.target.value})} className="input-field" /></div>
+                <div><label className="label-field">UF</label><input type="text" value={newSupplierData.state} onChange={e => setNewSupplierData({...newSupplierData, state: e.target.value})} className="input-field" maxLength={2} /></div>
+              </div>
+            </div>
+            <div className="flex gap-3 mt-6">
+              <button onClick={() => setShowQuickCreateModal(false)} className="btn-secondary flex-1">Cancelar</button>
+              <button onClick={handleQuickSaveSupplier} className="btn-primary flex-1">Salvar e Selecionar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: JUSTIFICATIVA DUPLICIDADE */}
       {showDuplicateModal && (
-        <div className="modal-overlay" onClick={function() { setShowDuplicateModal(false); }}>
-          <div className="modal-content max-w-md" onClick={function(e) { e.stopPropagation(); }}>
-            <div className="px-6 py-4" style={{ borderBottom: "1px solid var(--border-color)" }}>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-yellow-100 dark:bg-yellow-900/40 flex items-center justify-center">
-                  <FiCopy size={20} className="text-yellow-600 dark:text-yellow-400" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>NF Duplicada</h2>
-                  <p className="text-sm" style={{ color: "var(--text-muted)" }}>Informe o motivo para criar um registro duplicado</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="px-6 py-4 space-y-4">
-              <div className="p-3 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 text-sm text-yellow-800 dark:text-yellow-300">
-                Ja existe um registro com a NF <strong>{invoiceNumber}</strong> para o fornecedor <strong>{selectedSupplier ? selectedSupplier.legalName : ""}</strong>.
-                Para prosseguir, justifique abaixo.
-              </div>
-
-              <div>
-                <label className="label-field">Justificativa *</label>
-                <textarea
-                  value={duplicateJustification}
-                  onChange={function(e) { setDuplicateJustification(e.target.value); }}
-                  className="input-field"
-                  rows="3"
-                  placeholder="Ex: NF complementar, reentrega parcial, correcao de valores..."
-                  autoFocus
-                ></textarea>
-                <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>Minimo 10 caracteres</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-3 px-6 py-4" style={{ borderTop: "1px solid var(--border-color)" }}>
-              <button onClick={function() { setShowDuplicateModal(false); }} className="btn-secondary">
-                Cancelar
-              </button>
-              <button
-                onClick={handleDuplicateConfirm}
-                disabled={saving || duplicateJustification.trim().length < 10}
-                className="btn-primary flex items-center gap-2"
-              >
-                {saving ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                ) : (
-                  <FiCheckCircle size={16} />
-                )}
-                Confirmar e Criar
-              </button>
+        <div className="modal-overlay">
+          <div className="modal-content max-w-md p-6">
+            <h2 className="font-bold text-lg mb-2">NF Duplicada Detectada</h2>
+            <p className="text-sm text-gray-500 mb-4">Justifique por que você está criando um novo registro para a NF {invoiceNumber}.</p>
+            <textarea
+              value={duplicateJustification}
+              onChange={e => setDuplicateJustification(e.target.value)}
+              className="input-field min-h-[100px] mb-6"
+              placeholder="Ex: Entrega complementar, correção de valores, etc..."
+              autoFocus
+            />
+            <div className="flex gap-3">
+              <button onClick={() => setShowDuplicateModal(false)} className="btn-secondary flex-1">Cancelar</button>
+              <button onClick={handleSubmit} disabled={duplicateJustification.length < 5} className="btn-primary flex-1">Confirmar e Salvar</button>
             </div>
           </div>
         </div>

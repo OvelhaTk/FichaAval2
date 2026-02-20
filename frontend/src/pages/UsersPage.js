@@ -1,138 +1,243 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useAuth } from "../contexts/AuthContext";
-import api from "../api/axios";
-import toast from "react-hot-toast";
-import {
-  FiUsers, FiPlus, FiEdit2, FiTrash2, FiSearch, FiCheckCircle,
-  FiXCircle, FiChevronLeft, FiChevronRight, FiShield, FiX,
-  FiEye, FiEyeOff, FiMail, FiUser, FiLock,
-} from "react-icons/fi";
+import React, { useState, useEffect } from 'react';
+import api from '../api/axios';
+import { Shield, Plus, Search, Edit, UserCheck, UserX, Mail } from 'lucide-react';
 
-var roleConfig = {
-  ADMIN: { label: "Administrador", badge: "badge-danger" },
-  SUPPLIES: { label: "Suprimentos", badge: "badge-info" },
-  PURCHASING: { label: "Compras", badge: "badge-warning" },
-  FINANCE: { label: "Financeiro", badge: "badge-success" },
-};
+const UsersPage = () => {
+  const [users, setUsers] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
 
-function UsersPage() {
-  var { isAdmin } = useAuth();
-  var [users, setUsers] = useState([]);
-  var [loading, setLoading] = useState(true);
-  var [page, setPage] = useState(1);
-  var [totalPages, setTotalPages] = useState(1);
-  var [total, setTotal] = useState(0);
-  var [search, setSearch] = useState("");
-  var [roleFilter, setRoleFilter] = useState("");
-  var abortRef = useRef(null);
-  var [showModal, setShowModal] = useState(false);
-  var [modalMode, setModalMode] = useState("create");
-  var [editingId, setEditingId] = useState(null);
-  var [saving, setSaving] = useState(false);
-  var [showPassword, setShowPassword] = useState(false);
-  var [formData, setFormData] = useState({ fullName: "", username: "", email: "", password: "", role: "SUPPLIES" });
-  var [showDeleteModal, setShowDeleteModal] = useState(false);
-  var [deleteTarget, setDeleteTarget] = useState(null);
+  // Estado para o formulário de novo utilizador
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    password: '',
+    systemRole: 'USER', // ADMIN ou USER
+    departmentId: ''
+  });
 
-  var loadUsers = useCallback(async function() {
-    if (abortRef.current) abortRef.current.abort();
-    var controller = new AbortController();
-    abortRef.current = controller;
-    setLoading(true);
+  useEffect(() => {
+    fetchUsers();
+    fetchDepartments();
+  }, []);
+
+  const fetchUsers = async () => {
     try {
-      var params = new URLSearchParams({ page: page, limit: 15 });
-      if (search) params.append("search", search);
-      if (roleFilter) params.append("role", roleFilter);
-      var res = await api.get("/users?" + params.toString(), { signal: controller.signal });
-      var data = res.data && res.data.data ? res.data.data : {};
-      setUsers(data.data || []);
-      setTotalPages(data.totalPages || 1);
-      setTotal(data.total || 0);
+      // Assumindo que a sua rota de listar utilizadores está em /users
+      const response = await api.get('/users');
+      setUsers(response.data);
+      setLoading(false);
     } catch (error) {
-      if (error.code !== "ERR_CANCELED") toast.error("Erro ao carregar usuarios.");
+      console.error('Erro ao carregar utilizadores:', error);
+      setLoading(false);
     }
-    setLoading(false);
-  }, [page, search, roleFilter]);
+  };
 
-  useEffect(function() { loadUsers(); return function() { if (abortRef.current) abortRef.current.abort(); }; }, [loadUsers]);
-  useEffect(function() { var t = setTimeout(function() { setPage(1); }, 300); return function() { clearTimeout(t); }; }, [search, roleFilter]);
-
-  function openCreate() { setModalMode("create"); setFormData({ fullName: "", username: "", email: "", password: "", role: "SUPPLIES" }); setEditingId(null); setShowPassword(false); setShowModal(true); }
-  function openEdit(u) { setModalMode("edit"); setFormData({ fullName: u.fullName || "", username: u.username || "", email: u.email || "", password: "", role: u.role || "SUPPLIES" }); setEditingId(u.id); setShowPassword(false); setShowModal(true); }
-
-  async function handleSave() {
-    if (!formData.fullName.trim()) { toast.error("Nome e obrigatorio."); return; }
-    if (!formData.username.trim()) { toast.error("Usuario e obrigatorio."); return; }
-    if (!formData.email.trim()) { toast.error("Email e obrigatorio."); return; }
-    if (modalMode === "create" && (!formData.password || formData.password.length < 8)) { toast.error("Senha minimo 8 caracteres."); return; }
-    setSaving(true);
+  const fetchDepartments = async () => {
     try {
-      var body = { fullName: formData.fullName.trim(), username: formData.username.trim(), email: formData.email.trim(), role: formData.role };
-      if (formData.password) body.password = formData.password;
-      if (modalMode === "create") { await api.post("/users", body); toast.success("Usuario criado!"); }
-      else { await api.put("/users/" + editingId, body); toast.success("Usuario atualizado!"); }
-      setShowModal(false); loadUsers();
-    } catch (error) { toast.error(error.response && error.response.data ? error.response.data.message : "Erro ao salvar."); }
-    setSaving(false);
-  }
+      // Busca os departamentos disponíveis para este Tenant
+      const response = await api.get('/departments');
+      setDepartments(response.data);
+    } catch (error) {
+      console.error('Erro ao carregar departamentos:', error);
+      // Fallback visual caso a rota ainda não exista
+      setDepartments([
+        { id: '1', name: 'Compras' },
+        { id: '2', name: 'Financeiro' },
+        { id: '3', name: 'Qualidade' }
+      ]);
+    }
+  };
 
-  function openDeleteModal(u) { setDeleteTarget(u); setShowDeleteModal(true); }
-  async function confirmDelete() {
-    if (!deleteTarget) return;
-    try { await api.delete("/users/" + deleteTarget.id); toast.success("Usuario desativado."); setShowDeleteModal(false); setDeleteTarget(null); loadUsers(); }
-    catch (error) { toast.error("Erro ao desativar."); }
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await api.post('/users', formData);
+      alert('Utilizador criado com sucesso!');
+      setShowModal(false);
+      setFormData({ fullName: '', email: '', password: '', systemRole: 'USER', departmentId: '' });
+      fetchUsers();
+    } catch (error) {
+      alert('Erro ao criar utilizador. Verifique os dados.');
+    }
+  };
 
-  if (!isAdmin) return (<div className="card text-center py-16"><FiShield size={48} className="text-warning mx-auto mb-4" /><p style={{ color: "var(--text-muted)" }}>Acesso restrito.</p></div>);
+  const filteredUsers = users.filter(u => 
+    u.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    u.email?.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        <div><h1 className="page-title flex items-center gap-3"><FiUsers size={28} style={{ color: "var(--color-primary)" }} />Usuarios</h1><p className="page-subtitle">{total} usuario(s)</p></div>
-        <button onClick={openCreate} className="btn-primary flex items-center gap-2"><FiPlus size={18} /> Novo Usuario</button>
-      </div>
-      <div className="card-compact"><div className="flex flex-wrap gap-3">
-        <div className="flex-1 min-w-[200px] relative"><FiSearch className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} size={18} /><input type="text" value={search} onChange={function(e) { setSearch(e.target.value); }} className="input-field pl-10" placeholder="Buscar..." /></div>
-        <select value={roleFilter} onChange={function(e) { setRoleFilter(e.target.value); }} className="select-field w-auto min-w-[160px]"><option value="">Todos</option><option value="ADMIN">Administrador</option><option value="SUPPLIES">Suprimentos</option><option value="PURCHASING">Compras</option><option value="FINANCE">Financeiro</option></select>
-      </div></div>
-      {loading ? (<div className="card text-center py-16"><div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div></div>
-      ) : users.length === 0 ? (<div className="card text-center py-16"><FiUsers size={48} style={{ color: "var(--text-muted)" }} className="mx-auto mb-4" /><p style={{ color: "var(--text-muted)" }}>Nenhum usuario.</p></div>
-      ) : (
-        <div className="table-container overflow-x-auto"><table className="w-full"><thead><tr>
-          <th className="table-header">Usuario</th><th className="table-header">Email</th><th className="table-header text-center">Papel</th><th className="table-header text-center">Status</th><th className="table-header text-center">Acoes</th>
-        </tr></thead><tbody>
-          {users.map(function(u) { var rc = roleConfig[u.role] || roleConfig.SUPPLIES; return (
-            <tr key={u.id} className="table-row-hover">
-              <td className="table-cell"><div className="flex items-center gap-3"><div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: "var(--color-primary)" }}>{(u.fullName || "U").charAt(0)}</div><div><p className="font-medium" style={{ color: "var(--text-primary)" }}>{u.fullName}</p><p className="text-xs" style={{ color: "var(--text-muted)" }}>@{u.username}</p></div></div></td>
-              <td className="table-cell text-sm" style={{ color: "var(--text-secondary)" }}>{u.email}</td>
-              <td className="table-cell text-center"><span className={rc.badge}>{rc.label}</span></td>
-              <td className="table-cell text-center">{u.isActive ? <span className="badge-success">Ativo</span> : <span className="badge-danger">Inativo</span>}</td>
-              <td className="table-cell text-center"><div className="flex items-center justify-center gap-1">
-                <button onClick={function() { openEdit(u); }} className="p-1.5 rounded-lg" style={{ color: "var(--text-secondary)" }}><FiEdit2 size={16} /></button>
-                <button onClick={function() { openDeleteModal(u); }} className="p-1.5 rounded-lg text-red-500"><FiTrash2 size={16} /></button>
-              </div></td>
-            </tr>); })}
-        </tbody></table></div>
-      )}
-      {totalPages > 1 && (<div className="flex items-center justify-between"><p className="text-sm" style={{ color: "var(--text-muted)" }}>Pagina {page} de {totalPages}</p><div className="flex gap-2"><button onClick={function() { setPage(function(p) { return Math.max(1, p - 1); }); }} disabled={page <= 1} className="btn-secondary text-sm py-1.5 px-3"><FiChevronLeft size={16} /></button><button onClick={function() { setPage(function(p) { return Math.min(totalPages, p + 1); }); }} disabled={page >= totalPages} className="btn-secondary text-sm py-1.5 px-3"><FiChevronRight size={16} /></button></div></div>)}
-
-      {showModal && (<div className="modal-overlay" onClick={function() { setShowModal(false); }}><div className="modal-content max-w-lg" onClick={function(e) { e.stopPropagation(); }}>
-        <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: "1px solid var(--border-color)" }}><h2 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>{modalMode === "create" ? "Novo Usuario" : "Editar Usuario"}</h2><button onClick={function() { setShowModal(false); }} style={{ color: "var(--text-muted)" }}><FiX size={20} /></button></div>
-        <div className="px-6 py-4 space-y-4">
-          <div><label className="label-field">Nome Completo *</label><input type="text" value={formData.fullName} onChange={function(e) { setFormData(Object.assign({}, formData, { fullName: e.target.value })); }} className="input-field" /></div>
-          <div className="grid grid-cols-2 gap-4"><div><label className="label-field">Usuario *</label><input type="text" value={formData.username} onChange={function(e) { setFormData(Object.assign({}, formData, { username: e.target.value })); }} className="input-field" disabled={modalMode === "edit"} /></div>
-          <div><label className="label-field">Papel *</label><select value={formData.role} onChange={function(e) { setFormData(Object.assign({}, formData, { role: e.target.value })); }} className="select-field"><option value="ADMIN">Administrador</option><option value="SUPPLIES">Suprimentos</option><option value="PURCHASING">Compras</option><option value="FINANCE">Financeiro</option></select></div></div>
-          <div><label className="label-field">Email *</label><input type="email" value={formData.email} onChange={function(e) { setFormData(Object.assign({}, formData, { email: e.target.value })); }} className="input-field" /></div>
-          <div><label className="label-field">{modalMode === "create" ? "Senha *" : "Nova Senha (vazio = manter)"}</label><div className="relative"><input type={showPassword ? "text" : "password"} value={formData.password} onChange={function(e) { setFormData(Object.assign({}, formData, { password: e.target.value })); }} className="input-field pr-10" /><button type="button" onClick={function() { setShowPassword(!showPassword); }} className="absolute right-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }}>{showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}</button></div></div>
+    <div className="p-6 max-w-6xl mx-auto">
+      {/* Cabeçalho */}
+      <div className="flex justify-between items-center mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            <Shield className="text-indigo-600" /> Controlo de Acessos
+          </h1>
+          <p className="text-gray-500 text-sm mt-1">Gira a sua equipa, permissões e departamentos.</p>
         </div>
-        <div className="flex justify-end gap-3 px-6 py-4" style={{ borderTop: "1px solid var(--border-color)" }}><button onClick={function() { setShowModal(false); }} className="btn-secondary">Cancelar</button><button onClick={handleSave} disabled={saving} className="btn-primary flex items-center gap-2">{saving ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div> : <FiCheckCircle size={16} />}{modalMode === "create" ? "Criar" : "Salvar"}</button></div>
-      </div></div>)}
+        
+        <button 
+          onClick={() => setShowModal(true)}
+          className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center gap-2 font-medium transition-colors shadow-sm"
+        >
+          <Plus size={18} /> Adicionar Utilizador
+        </button>
+      </div>
 
-      {showDeleteModal && deleteTarget && (<div className="modal-overlay" onClick={function() { setShowDeleteModal(false); }}><div className="modal-content max-w-sm" onClick={function(e) { e.stopPropagation(); }}>
-        <div className="px-6 py-6 text-center"><div className="w-14 h-14 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4"><FiTrash2 size={24} className="text-red-500" /></div><h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>Desativar Usuario</h3><p className="text-sm" style={{ color: "var(--text-secondary)" }}>Desativar <strong>{deleteTarget.fullName}</strong>?</p></div>
-        <div className="flex gap-3 px-6 py-4" style={{ borderTop: "1px solid var(--border-color)" }}><button onClick={function() { setShowDeleteModal(false); }} className="btn-secondary flex-1">Cancelar</button><button onClick={confirmDelete} className="btn-danger flex-1">Desativar</button></div>
-      </div></div>)}
+      {/* Barra de Pesquisa */}
+      <div className="bg-white p-4 rounded-t-xl border border-b-0 border-gray-200 flex items-center gap-3">
+        <Search className="text-gray-400" size={20} />
+        <input 
+          type="text" 
+          placeholder="Pesquisar por nome ou e-mail..." 
+          className="flex-1 outline-none text-gray-700"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
+      {/* Tabela de Utilizadores */}
+      <div className="bg-white rounded-b-xl shadow-sm border border-gray-200 overflow-hidden">
+        {loading ? (
+          <div className="p-8 text-center text-gray-500">A carregar equipa...</div>
+        ) : (
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-200 text-gray-600 text-sm uppercase tracking-wider">
+                <th className="p-4 font-semibold">Utilizador</th>
+                <th className="p-4 font-semibold">Departamento</th>
+                <th className="p-4 font-semibold">Nível de Acesso</th>
+                <th className="p-4 font-semibold">Estado</th>
+                <th className="p-4 font-semibold text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {filteredUsers.length > 0 ? (
+                filteredUsers.map((user) => (
+                  <tr key={user.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="p-4">
+                      <p className="font-semibold text-gray-900">{user.fullName}</p>
+                      <p className="text-sm text-gray-500 flex items-center gap-1">
+                        <Mail size={12} /> {user.email}
+                      </p>
+                    </td>
+                    <td className="p-4 text-gray-700">
+                      {user.department?.name || 'Sem departamento'}
+                    </td>
+                    <td className="p-4">
+                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                        user.systemRole === 'ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'
+                      }`}>
+                        {user.systemRole === 'ADMIN' ? 'Administrador' : 'Utilizador Padrão'}
+                      </span>
+                    </td>
+                    <td className="p-4">
+                      {user.isActive !== false ? (
+                        <span className="flex items-center gap-1 text-green-600 font-medium text-sm"><UserCheck size={16} /> Ativo</span>
+                      ) : (
+                        <span className="flex items-center gap-1 text-red-600 font-medium text-sm"><UserX size={16} /> Inativo</span>
+                      )}
+                    </td>
+                    <td className="p-4 text-right">
+                      <button className="text-gray-400 hover:text-indigo-600 transition-colors p-1">
+                        <Edit size={18} />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="5" className="p-8 text-center text-gray-500">Nenhum utilizador encontrado.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      {/* Modal de Criação de Utilizador */}
+      {showModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+              <h2 className="text-xl font-bold flex items-center gap-2 text-gray-800">
+                <Shield className="text-indigo-600" /> Novo Utilizador
+              </h2>
+              <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-gray-600 font-bold text-xl">&times;</button>
+            </div>
+            
+            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                <input 
+                  required type="text" placeholder="Ex: João Silva"
+                  className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  value={formData.fullName} onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">E-mail Corporativo</label>
+                <input 
+                  required type="email" placeholder="joao@empresa.com"
+                  className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Senha Provisória</label>
+                <input 
+                  required type="password" placeholder="••••••••"
+                  className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                  value={formData.password} onChange={(e) => setFormData({...formData, password: e.target.value})}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Nível de Acesso</label>
+                  <select 
+                    className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                    value={formData.systemRole} onChange={(e) => setFormData({...formData, systemRole: e.target.value})}
+                  >
+                    <option value="USER">Padrão</option>
+                    <option value="ADMIN">Administrador</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Departamento</label>
+                  <select 
+                    required
+                    className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 outline-none"
+                    value={formData.departmentId} onChange={(e) => setFormData({...formData, departmentId: e.target.value})}
+                  >
+                    <option value="">Selecione...</option>
+                    {departments.map(d => (
+                      <option key={d.id} value={d.id}>{d.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="pt-4 flex justify-end gap-3">
+                <button type="button" onClick={() => setShowModal(false)} className="px-5 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium transition-colors">
+                  Cancelar
+                </button>
+                <button type="submit" className="px-5 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium shadow-sm transition-colors">
+                  Criar Acesso
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
-}
+};
+
 export default UsersPage;

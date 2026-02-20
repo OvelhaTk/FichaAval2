@@ -650,3 +650,461 @@
 {
   "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
 }
+[20/02/2026 00:20:37] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[20/02/2026 00:20:56] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-21T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-20T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 00:20:56] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-21T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-20T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 00:21:03] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"c7902180-332b-4c6e-929a-f59d1630de7c\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 00:21:03] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"c7902180-332b-4c6e-929a-f59d1630de7c\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 00:21:33] INFO: AUDIT: [SECTION_CREATED] FormSection:3e46ab01-8179-423f-a260-0ff02cd5b1db by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SECTION_CREATED",
+  "entity": "FormSection",
+  "entityId": "3e46ab01-8179-423f-a260-0ff02cd5b1db",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "name": "teste"
+  }
+}
+[20/02/2026 00:21:41] INFO: AUDIT: [FIELD_CREATED] FormField:7ebe153c-531d-446c-a11f-0283e73e87a0 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FIELD_CREATED",
+  "entity": "FormField",
+  "entityId": "7ebe153c-531d-446c-a11f-0283e73e87a0",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "fieldKey": "afgawga",
+    "fieldType": "SHORT_TEXT"
+  }
+}
+[20/02/2026 00:23:45] INFO: AUDIT: [USER_CREATED] User:46513eb7-2bcb-414c-bdfc-2317ba2b4cb6 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_CREATED",
+  "entity": "User",
+  "entityId": "46513eb7-2bcb-414c-bdfc-2317ba2b4cb6",
+  "details": {
+    "username": "ovelha",
+    "role": "ADMIN"
+  }
+}
+[20/02/2026 00:24:04] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:55152b98-8ff1-4e3c-9fbf-8355fe79cae3 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "55152b98-8ff1-4e3c-9fbf-8355fe79cae3",
+  "details": {
+    "legalName": "AUTO POSTO BARRIGA VERDE LTDA",
+    "tradeName": "AUTO POSTO BARRIGA VERDE",
+    "address": "dawdada",
+    "city": "PONTA PORA",
+    "state": "MS",
+    "zipCode": null,
+    "phone": "6721120090",
+    "email": null,
+    "contactName": null
+  }
+}
+[20/02/2026 00:25:02] INFO: AUDIT: [STAGE_EVALUATED_SUPPLIES] EvaluationRecord:be16bd65-9ddc-4f9f-b916-402bba2ee26b by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "STAGE_EVALUATED_SUPPLIES",
+  "entity": "EvaluationRecord",
+  "entityId": "be16bd65-9ddc-4f9f-b916-402bba2ee26b",
+  "details": {
+    "stage": "SUPPLIES",
+    "averageScore": 3
+  }
+}
+[20/02/2026 00:25:06] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"be16bd65-9ddc-4f9f-b916-402bba2ee26b\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 00:25:06] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"be16bd65-9ddc-4f9f-b916-402bba2ee26b\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 01:06:36] INFO: Buscando CNPJ 17153030000130 via BrasilAPI...
+[20/02/2026 01:10:38] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:4480512b-d8a5-4640-a212-b41ca24467e5 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "4480512b-d8a5-4640-a212-b41ca24467e5",
+  "details": {
+    "legalName": "AUTO POSTO SUPER SOL LTDA",
+    "tradeName": "POSTO SUPER SOL",
+    "address": "endereço do bang",
+    "city": "PONTA PORA",
+    "state": "MS",
+    "zipCode": "79902290",
+    "phone": "6792971226",
+    "email": null,
+    "contactName": null
+  }
+}
+[20/02/2026 01:11:39] INFO: CNPJ 24670198000189 encontrado na base global (hit #2)
+[20/02/2026 01:11:53] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:4480512b-d8a5-4640-a212-b41ca24467e5 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "4480512b-d8a5-4640-a212-b41ca24467e5",
+  "details": {
+    "legalName": "AUTO POSTO SUPER SOL LTDA",
+    "tradeName": "POSTO SUPER SOL",
+    "address": "AVENIDA URUMBELA 315",
+    "city": "PONTA PORA",
+    "state": "MS",
+    "zipCode": "79902290",
+    "phone": "6792971226",
+    "email": null,
+    "contactName": null
+  }
+}
+[20/02/2026 01:18:47] INFO: Buscando CNPJ 17153030000130 via BrasilAPI...
+[20/02/2026 01:18:48] INFO: CNPJ 17153030000130 salvo na base global via BrasilAPI
+[20/02/2026 01:18:51] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:7fa6af65-cdeb-4b5c-81a6-f4010835f63b by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "7fa6af65-cdeb-4b5c-81a6-f4010835f63b",
+  "details": {
+    "cnpj": "17153030000130",
+    "legalName": "&CO. INDUSTRIA E COMERCIO DE COSMETICOS LTDA"
+  }
+}
+[20/02/2026 01:19:46] INFO: AUDIT: [SUPPLIER_DELETED] Supplier:7fa6af65-cdeb-4b5c-81a6-f4010835f63b by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_DELETED",
+  "entity": "Supplier",
+  "entityId": "7fa6af65-cdeb-4b5c-81a6-f4010835f63b",
+  "details": {
+    "cnpj": "17153030000130",
+    "legalName": "&CO. INDUSTRIA E COMERCIO DE COSMETICOS LTDA"
+  }
+}
+[20/02/2026 01:23:17] INFO: CNPJ 17153030000130 encontrado na base global (hit #2)
+[20/02/2026 01:23:17] ERROR: Erro ao criar fornecedor
+{
+  "error": "\nInvalid `prisma.supplier.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\suppliers\\supplier.service.js:251:44\n\n  248   };\n  249 }\n  250 \n→ 251 const supplier = await prisma.supplier.create(\nUnique constraint failed on the fields: (`tenant_id`,`cnpj`)"
+}
+[20/02/2026 01:23:17] ERROR: Erro ao criar fornecedor
+{
+  "error": "\nInvalid `prisma.supplier.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\suppliers\\supplier.service.js:251:44\n\n  248   };\n  249 }\n  250 \n→ 251 const supplier = await prisma.supplier.create(\nUnique constraint failed on the fields: (`tenant_id`,`cnpj`)"
+}
+[20/02/2026 01:24:10] INFO: CNPJ 17153030000130 encontrado na base global (hit #3)
+[20/02/2026 01:24:10] ERROR: Erro ao criar fornecedor
+{
+  "error": "\nInvalid `prisma.supplier.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\suppliers\\supplier.service.js:251:44\n\n  248   };\n  249 }\n  250 \n→ 251 const supplier = await prisma.supplier.create(\nUnique constraint failed on the fields: (`tenant_id`,`cnpj`)"
+}
+[20/02/2026 01:24:10] ERROR: Erro ao criar fornecedor
+{
+  "error": "\nInvalid `prisma.supplier.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\suppliers\\supplier.service.js:251:44\n\n  248   };\n  249 }\n  250 \n→ 251 const supplier = await prisma.supplier.create(\nUnique constraint failed on the fields: (`tenant_id`,`cnpj`)"
+}
+[20/02/2026 01:26:54] INFO: CNPJ 17153030000130 encontrado na base global (hit #4)
+[20/02/2026 01:26:54] ERROR: Erro ao criar fornecedor
+{
+  "error": "\nInvalid `prisma.supplier.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\suppliers\\supplier.service.js:251:44\n\n  248   };\n  249 }\n  250 \n→ 251 const supplier = await prisma.supplier.create(\nUnique constraint failed on the fields: (`tenant_id`,`cnpj`)"
+}
+[20/02/2026 01:26:54] ERROR: Erro ao criar fornecedor
+{
+  "error": "\nInvalid `prisma.supplier.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\suppliers\\supplier.service.js:251:44\n\n  248   };\n  249 }\n  250 \n→ 251 const supplier = await prisma.supplier.create(\nUnique constraint failed on the fields: (`tenant_id`,`cnpj`)"
+}
+[20/02/2026 01:28:13] INFO: CNPJ 17153030000130 encontrado na base global (hit #5)
+[20/02/2026 01:29:42] INFO: Buscando CNPJ 93720464003500 via BrasilAPI...
+[20/02/2026 01:29:42] INFO: CNPJ 93720464003500 salvo na base global via BrasilAPI
+[20/02/2026 01:29:42] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:fbc63529-dc70-4c04-8520-95df1b45f16b by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "fbc63529-dc70-4c04-8520-95df1b45f16b",
+  "details": {
+    "cnpj": "93720464003500",
+    "legalName": "ALEA ELETRO COMERCIAL LTDA"
+  }
+}
+[20/02/2026 01:29:50] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:416b0498-b1a9-4ec8-9399-eab6e890c4f6 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "416b0498-b1a9-4ec8-9399-eab6e890c4f6",
+  "details": {
+    "invoiceNumber": "1025"
+  }
+}
+[20/02/2026 01:29:54] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"416b0498-b1a9-4ec8-9399-eab6e890c4f6\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 01:29:54] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"416b0498-b1a9-4ec8-9399-eab6e890c4f6\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[20/02/2026 01:30:35] INFO: AUDIT: [USER_UPDATED] User:46513eb7-2bcb-414c-bdfc-2317ba2b4cb6 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "46513eb7-2bcb-414c-bdfc-2317ba2b4cb6",
+  "details": {
+    "fullName": "Ovelha",
+    "email": "ovelha@ovelha.com",
+    "role": "SUPPLIES",
+    "username": "ovelha"
+  }
+}
+[20/02/2026 01:30:54] INFO: LOGIN SUCESSO: ovelha de 127.0.0.1
+[20/02/2026 01:32:04] INFO: Buscando CNPJ 30334642000198 via BrasilAPI...
+[20/02/2026 01:32:05] INFO: CNPJ 30334642000198 salvo na base global via BrasilAPI
+[20/02/2026 01:32:05] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:03c212aa-a4e9-4a40-9b60-feb3cb0ef4ba by user:46513eb7-2bcb-414c-bdfc-2317ba2b4cb6
+{
+  "audit": true,
+  "userId": "46513eb7-2bcb-414c-bdfc-2317ba2b4cb6",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "03c212aa-a4e9-4a40-9b60-feb3cb0ef4ba",
+  "details": {
+    "cnpj": "30334642000198",
+    "legalName": "G.E.D INDUSTRIA E COMERCIO LTDA"
+  }
+}
+[20/02/2026 01:32:09] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:21ef19eb-d0ac-47b2-8e9f-4e9ca9c79f65 by user:46513eb7-2bcb-414c-bdfc-2317ba2b4cb6
+{
+  "audit": true,
+  "userId": "46513eb7-2bcb-414c-bdfc-2317ba2b4cb6",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "21ef19eb-d0ac-47b2-8e9f-4e9ca9c79f65",
+  "details": {
+    "invoiceNumber": "10"
+  }
+}
+[20/02/2026 01:32:20] INFO: AUDIT: [STAGE_EVALUATED_SUPPLIES] EvaluationRecord:21ef19eb-d0ac-47b2-8e9f-4e9ca9c79f65 by user:46513eb7-2bcb-414c-bdfc-2317ba2b4cb6
+{
+  "audit": true,
+  "userId": "46513eb7-2bcb-414c-bdfc-2317ba2b4cb6",
+  "action": "STAGE_EVALUATED_SUPPLIES",
+  "entity": "EvaluationRecord",
+  "entityId": "21ef19eb-d0ac-47b2-8e9f-4e9ca9c79f65",
+  "details": {
+    "stage": "SUPPLIES",
+    "averageScore": 4.5
+  }
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro ao renovar token
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:50:56] ERROR: Erro no controller de refresh
+{
+  "error": "\nInvalid `prisma.userSession.updateMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\auth\\auth.service.js:286:30\n\n  283 const tokens = generateTokens(user);\n  284 \n  285 // Atualizar sessao existente\n→ 286 await prisma.userSession.updateMany(\nUnique constraint failed on the fields: (`token`)"
+}
+[20/02/2026 12:51:05] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[20/02/2026 12:53:00] INFO: AUDIT: [FORM_CREATED] FormSchema:d0095c23-a2fe-465d-8739-d87b5519aab3 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FORM_CREATED",
+  "entity": "FormSchema",
+  "entityId": "d0095c23-a2fe-465d-8739-d87b5519aab3",
+  "details": {
+    "name": "Ficha V2"
+  }
+}
+[20/02/2026 12:55:04] INFO: AUDIT: [FORM_IMPORTED_TEXT] FormSchema:d0095c23-a2fe-465d-8739-d87b5519aab3 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FORM_IMPORTED_TEXT",
+  "entity": "FormSchema",
+  "entityId": "d0095c23-a2fe-465d-8739-d87b5519aab3",
+  "details": {
+    "addedSections": 4
+  }
+}
+[20/02/2026 12:55:46] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:062f00fe-00d2-4a84-a70a-83c7a0b50321 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "062f00fe-00d2-4a84-a70a-83c7a0b50321",
+  "details": {
+    "invoiceNumber": "12"
+  }
+}
+[20/02/2026 12:56:15] INFO: AUDIT: [STAGE_EVALUATED_SUPPLIES] EvaluationRecord:062f00fe-00d2-4a84-a70a-83c7a0b50321 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "STAGE_EVALUATED_SUPPLIES",
+  "entity": "EvaluationRecord",
+  "entityId": "062f00fe-00d2-4a84-a70a-83c7a0b50321",
+  "details": {
+    "stage": "SUPPLIES",
+    "averageScore": 3
+  }
+}
+[20/02/2026 12:56:39] INFO: AUDIT: [EVALUATION_CANCELLED] EvaluationRecord:062f00fe-00d2-4a84-a70a-83c7a0b50321 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CANCELLED",
+  "entity": "EvaluationRecord",
+  "entityId": "062f00fe-00d2-4a84-a70a-83c7a0b50321",
+  "details": {
+    "reason": "6546846464"
+  }
+}
+[20/02/2026 12:56:57] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "12",
+  "justification": "[DUPLICADA] 1154\n"
+}
+[20/02/2026 12:56:57] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:965b8a83-2211-4549-a120-4c49d29bd734 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "965b8a83-2211-4549-a120-4c49d29bd734",
+  "details": {
+    "invoiceNumber": "12"
+  }
+}
+[20/02/2026 12:57:06] INFO: AUDIT: [STAGE_EVALUATED_SUPPLIES] EvaluationRecord:965b8a83-2211-4549-a120-4c49d29bd734 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "STAGE_EVALUATED_SUPPLIES",
+  "entity": "EvaluationRecord",
+  "entityId": "965b8a83-2211-4549-a120-4c49d29bd734",
+  "details": {
+    "stage": "SUPPLIES",
+    "averageScore": 3
+  }
+}
+[20/02/2026 12:57:22] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[20/02/2026 12:57:26] WARN: LOGIN FALHA: ovelha de 127.0.0.1
+[20/02/2026 12:57:33] WARN: LOGIN FALHA: ovelha de 127.0.0.1
+[20/02/2026 12:57:37] WARN: LOGIN FALHA: ovelha de 127.0.0.1
+[20/02/2026 12:57:43] WARN: LOGIN FALHA: Ovelha de 127.0.0.1
+[20/02/2026 12:57:54] INFO: LOGIN SUCESSO: ovelha de 127.0.0.1
+[20/02/2026 12:58:09] INFO: AUDIT: [STAGE_EVALUATED_SUPPLIES] EvaluationRecord:8062d079-6c9c-4b50-ac27-d99cf2140f3f by user:46513eb7-2bcb-414c-bdfc-2317ba2b4cb6
+{
+  "audit": true,
+  "userId": "46513eb7-2bcb-414c-bdfc-2317ba2b4cb6",
+  "action": "STAGE_EVALUATED_SUPPLIES",
+  "entity": "EvaluationRecord",
+  "entityId": "8062d079-6c9c-4b50-ac27-d99cf2140f3f",
+  "details": {
+    "stage": "SUPPLIES",
+    "averageScore": 4
+  }
+}
+[20/02/2026 13:09:19] INFO: Logout realizado: user 46513eb7-2bcb-414c-bdfc-2317ba2b4cb6
+[20/02/2026 13:09:23] INFO: LOGIN SUCESSO: admin de 127.0.0.1

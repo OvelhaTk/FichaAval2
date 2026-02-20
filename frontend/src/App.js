@@ -12,11 +12,14 @@ import MainLayout from "./layouts/MainLayout";
 
 // Paginas carregadas sob demanda (code splitting)
 const LoginPage = lazy(() => import("./pages/LoginPage"));
-const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 const SuppliersPage = lazy(() => import("./pages/SuppliersPage"));
 const SupplierDetailPage = lazy(() => import("./pages/SupplierDetailPage"));
 const EvaluationsPage = lazy(() => import("./pages/EvaluationsPage"));
-const EvaluationDetailPage = lazy(() => import("./pages/EvaluationDetailPage"));
+
+// Nota: Se você salvou a tela da ficha de processo como "EvaluationPage.js", 
+// basta alterar o nome do arquivo aqui embaixo para corresponder:
+const EvaluationDetailPage = lazy(() => import("./pages/EvaluationDetailPage")); 
 const NewEvaluationPage = lazy(() => import("./pages/NewEvaluationPage"));
 const UsersPage = lazy(() => import("./pages/UsersPage"));
 const FormsPage = lazy(() => import("./pages/FormsPage"));
@@ -26,13 +29,17 @@ const AdminPage = lazy(() => import("./pages/AdminPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
+// 👇 NOVAS PÁGINAS ADICIONADAS 👇
+const WorkflowsPage = lazy(() => import("./pages/WorkflowsPage"));
+const IncidentsPage = lazy(() => import("./pages/IncidentsPage"));
+
 // Loading spinner para Suspense
 function PageLoader() {
   return (
     <div className="flex items-center justify-center h-screen bg-gray-50">
       <div className="text-center">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
-        <p className="mt-4 text-gray-500 text-sm">Carregando...</p>
+        <p className="mt-4 text-gray-500 text-sm">A carregar...</p>
       </div>
     </div>
   );
@@ -74,9 +81,13 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/suppliers" element={<SuppliersPage />} />
           <Route path="/suppliers/:id" element={<SupplierDetailPage />} />
+          
+          {/* 👇 NOVA ROTA: Gestão de Não-Conformidades 👇 */}
+          <Route path="/incidents" element={<IncidentsPage />} />
+          
           <Route path="/evaluations" element={<EvaluationsPage />} />
           <Route path="/evaluations/new" element={<NewEvaluationPage />} />
           <Route path="/evaluations/:id" element={<EvaluationDetailPage />} />
@@ -86,6 +97,12 @@ function App() {
           <Route path="/users" element={
             <ProtectedRoute allowedRoles={["ADMIN"]}><UsersPage /></ProtectedRoute>
           } />
+          
+          {/* 👇 NOVA ROTA: Motor de Processos (Apenas Admin) 👇 */}
+          <Route path="/workflows" element={
+            <ProtectedRoute allowedRoles={["ADMIN"]}><WorkflowsPage /></ProtectedRoute>
+          } />
+          
           <Route path="/forms" element={
             <ProtectedRoute allowedRoles={["ADMIN"]}><FormsPage /></ProtectedRoute>
           } />

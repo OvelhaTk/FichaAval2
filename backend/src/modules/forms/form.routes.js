@@ -19,6 +19,7 @@ router.post("/", formController.createForm);
 router.put("/:id", formController.updateForm);
 router.delete("/:id", formController.deleteForm);
 router.post("/:id/duplicate", formController.duplicateForm);
+router.post("/:id/import", formController.importForm); // <--- NOVA ROTA DE IMPORTACAO INTELIGENTE
 
 // --- SECOES ---
 router.post("/:formId/sections", formController.createSection);

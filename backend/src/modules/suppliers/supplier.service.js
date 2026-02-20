@@ -1,19 +1,6 @@
-// ============================================
+﻿// ============================================
 // SERVICO DE FORNECEDORES
 // Arquivo: backend/src/modules/suppliers/supplier.service.js
-//
-// Responsavel por:
-// - Listar fornecedores (com paginacao e filtros)
-// - Buscar fornecedor por ID
-// - Criar fornecedor (com busca automatica de CNPJ)
-// - Editar fornecedor
-// - Desativar fornecedor (soft delete)
-// - Buscar CNPJ (consulta base global + APIs)
-// - Verificar duplicidade de CNPJ + NF
-//
-// O CNPJ e buscado primeiro na base global (cnpj_registry).
-// Se nao existir, busca nas 5 APIs e salva na base global.
-// Isso economiza API para TODAS as empresas do sistema.
 // ============================================
 
 const { prisma } = require("../../config/database");
@@ -34,32 +21,23 @@ const {
 // 1. LISTAR FORNECEDORES
 // ============================================
 
-/**
- * Lista fornecedores com paginacao, filtros e busca
- * @param {string} tenantId - ID da empresa
- * @param {object} query - Filtros da query string
- */
 async function listSuppliers(tenantId, query) {
   try {
     const { page, limit, skip } = paginate(query);
 
-    // Montar filtros
     const where = {
       tenantId,
       deletedAt: null,
     };
 
-    // Filtro por status ativo/inativo
     if (query.isActive !== undefined) {
       where.isActive = query.isActive === "true";
     }
 
-    // Filtro por estado (UF)
     if (query.state) {
       where.state = query.state.toUpperCase();
     }
 
-    // Filtro por cidade
     if (query.city) {
       where.city = {
         contains: query.city,
@@ -67,7 +45,6 @@ async function listSuppliers(tenantId, query) {
       };
     }
 
-    // Filtro por busca de texto (nome, CNPJ, email)
     if (query.search) {
       const searchFilter = buildSearchFilter(query.search, [
         "legalName",
@@ -79,7 +56,6 @@ async function listSuppliers(tenantId, query) {
       Object.assign(where, searchFilter);
     }
 
-    // Filtro por data de criacao
     if (query.dateFrom || query.dateTo) {
       const dateFilter = buildDateFilter(
         query.dateFrom,
@@ -89,14 +65,12 @@ async function listSuppliers(tenantId, query) {
       Object.assign(where, dateFilter);
     }
 
-    // Ordenacao
     let orderBy = { legalName: "asc" };
     if (query.sortBy) {
       const direction = query.sortDir === "desc" ? "desc" : "asc";
       orderBy = { [query.sortBy]: direction };
     }
 
-    // Buscar fornecedores
     const [suppliers, total] = await Promise.all([
       prisma.supplier.findMany({
         where,
@@ -105,6 +79,9 @@ async function listSuppliers(tenantId, query) {
           cnpj: true,
           legalName: true,
           tradeName: true,
+          address: true,     // BUG CORRIGIDO: Agora envia o endereço para a tela
+          zipCode: true,     // BUG CORRIGIDO: Agora envia o CEP para a tela
+          stateReg: true,
           city: true,
           state: true,
           phone: true,
@@ -126,7 +103,6 @@ async function listSuppliers(tenantId, query) {
       prisma.supplier.count({ where }),
     ]);
 
-    // Formatar CNPJ para exibicao
     const formatted = suppliers.map((s) => ({
       ...s,
       cnpjFormatted: formatCNPJ(s.cnpj),
@@ -145,11 +121,6 @@ async function listSuppliers(tenantId, query) {
 // 2. BUSCAR FORNECEDOR POR ID
 // ============================================
 
-/**
- * Retorna um fornecedor especifico com historico de avaliacoes
- * @param {string} tenantId - ID da empresa
- * @param {string} supplierId - ID do fornecedor
- */
 async function getSupplierById(tenantId, supplierId) {
   try {
     if (!isValidUUID(supplierId)) {
@@ -200,18 +171,10 @@ async function getSupplierById(tenantId, supplierId) {
 // 3. BUSCAR CNPJ (Base Global + APIs)
 // ============================================
 
-/**
- * Busca dados de um CNPJ na base global ou APIs
- * Nao cria o fornecedor, apenas retorna os dados.
- * O frontend usa isso para preencher o formulario.
- *
- * @param {string} cnpj - CNPJ com ou sem formatacao
- */
 async function searchCNPJ(cnpj) {
   try {
     const cleaned = cleanCNPJ(cnpj);
 
-    // Validar CNPJ matematicamente
     if (!validateCNPJ(cleaned)) {
       return {
         success: false,
@@ -219,9 +182,7 @@ async function searchCNPJ(cnpj) {
       };
     }
 
-    // Buscar na base global (cnpj_registry) + APIs com fallback
     const result = await lookupCNPJ(cleaned);
-
     return result;
   } catch (error) {
     logger.error("Erro ao buscar CNPJ", { error: error.message });
@@ -233,19 +194,10 @@ async function searchCNPJ(cnpj) {
 // 4. CRIAR FORNECEDOR
 // ============================================
 
-/**
- * Cria um novo fornecedor
- * Se o CNPJ ja estiver na base global, preenche automaticamente.
- *
- * @param {string} tenantId - ID da empresa
- * @param {object} data - Dados do fornecedor
- * @param {string} createdById - ID de quem esta criando
- */
 async function createSupplier(tenantId, data, createdById) {
   try {
     const { cnpj, legalName, tradeName, address, city, state, zipCode, phone, email, contactName, stateReg } = data;
 
-    // Validar CNPJ obrigatorio
     if (!cnpj) {
       return {
         success: false,
@@ -255,7 +207,6 @@ async function createSupplier(tenantId, data, createdById) {
 
     const cleaned = cleanCNPJ(cnpj);
 
-    // Validar CNPJ matematicamente
     if (!validateCNPJ(cleaned)) {
       return {
         success: false,
@@ -263,7 +214,6 @@ async function createSupplier(tenantId, data, createdById) {
       };
     }
 
-    // Verificar se ja existe para esta empresa
     const existing = await prisma.supplier.findFirst({
       where: {
         tenantId,
@@ -283,7 +233,6 @@ async function createSupplier(tenantId, data, createdById) {
       };
     }
 
-    // Se nao informou o nome, tentar buscar na base global
     let finalLegalName = legalName;
     if (!finalLegalName || finalLegalName.trim() === "") {
       const lookup = await lookupCNPJ(cleaned);
@@ -299,7 +248,6 @@ async function createSupplier(tenantId, data, createdById) {
       };
     }
 
-    // Criar fornecedor
     const supplier = await prisma.supplier.create({
       data: {
         tenantId,
@@ -318,7 +266,6 @@ async function createSupplier(tenantId, data, createdById) {
       },
     });
 
-    // Audit log
     await prisma.auditLog.create({
       data: {
         userId: createdById,
@@ -355,22 +302,12 @@ async function createSupplier(tenantId, data, createdById) {
 // 5. EDITAR FORNECEDOR
 // ============================================
 
-/**
- * Atualiza dados de um fornecedor
- * O CNPJ NAO pode ser alterado (integridade do historico)
- *
- * @param {string} tenantId - ID da empresa
- * @param {string} supplierId - ID do fornecedor
- * @param {object} data - Dados para atualizar
- * @param {string} updatedById - ID de quem esta editando
- */
 async function updateSupplier(tenantId, supplierId, data, updatedById) {
   try {
     if (!isValidUUID(supplierId)) {
       return { success: false, message: "ID de fornecedor invalido." };
     }
 
-    // Buscar fornecedor atual
     const current = await prisma.supplier.findFirst({
       where: { id: supplierId, tenantId, deletedAt: null },
     });
@@ -379,7 +316,6 @@ async function updateSupplier(tenantId, supplierId, data, updatedById) {
       return { success: false, message: "Fornecedor nao encontrado." };
     }
 
-    // Montar dados para atualizar (CNPJ nao pode mudar)
     const updateData = {};
 
     if (data.legalName) updateData.legalName = data.legalName.trim();
@@ -394,13 +330,11 @@ async function updateSupplier(tenantId, supplierId, data, updatedById) {
     if (data.contactName !== undefined) updateData.contactName = data.contactName ? data.contactName.trim() : null;
     if (data.isActive !== undefined) updateData.isActive = Boolean(data.isActive);
 
-    // Atualizar
     const updated = await prisma.supplier.update({
       where: { id: supplierId },
       data: updateData,
     });
 
-    // Audit log
     await prisma.auditLog.create({
       data: {
         userId: updatedById,
@@ -439,14 +373,6 @@ async function updateSupplier(tenantId, supplierId, data, updatedById) {
 // 6. DESATIVAR FORNECEDOR (Soft Delete)
 // ============================================
 
-/**
- * Desativa um fornecedor (nao apaga do banco)
- * Historico de avaliacoes e preservado.
- *
- * @param {string} tenantId - ID da empresa
- * @param {string} supplierId - ID do fornecedor
- * @param {string} deletedById - ID de quem esta deletando
- */
 async function deleteSupplier(tenantId, supplierId, deletedById) {
   try {
     if (!isValidUUID(supplierId)) {
@@ -461,7 +387,6 @@ async function deleteSupplier(tenantId, supplierId, deletedById) {
       return { success: false, message: "Fornecedor nao encontrado." };
     }
 
-    // Verificar se tem avaliacoes em andamento
     const pendingCount = await prisma.evaluationRecord.count({
       where: {
         supplierId,
@@ -479,7 +404,6 @@ async function deleteSupplier(tenantId, supplierId, deletedById) {
       };
     }
 
-    // Soft delete
     await prisma.supplier.update({
       where: { id: supplierId },
       data: {
@@ -488,7 +412,6 @@ async function deleteSupplier(tenantId, supplierId, deletedById) {
       },
     });
 
-    // Audit log
     await prisma.auditLog.create({
       data: {
         userId: deletedById,
@@ -521,14 +444,6 @@ async function deleteSupplier(tenantId, supplierId, deletedById) {
 // 7. VERIFICAR DUPLICIDADE (CNPJ + NF)
 // ============================================
 
-/**
- * Verifica se ja existe um registro com mesmo CNPJ + NF
- * Usado antes de criar uma nova avaliacao
- *
- * @param {string} tenantId - ID da empresa
- * @param {string} cnpj - CNPJ do fornecedor
- * @param {string} invoiceNumber - Numero da nota fiscal
- */
 async function checkDuplicate(tenantId, cnpj, invoiceNumber) {
   try {
     const cleaned = cleanCNPJ(cnpj);
@@ -582,12 +497,6 @@ async function checkDuplicate(tenantId, cnpj, invoiceNumber) {
 // 8. ATUALIZAR DADOS DO CNPJ (forcar refresh)
 // ============================================
 
-/**
- * Forca nova busca do CNPJ nas APIs
- * Atualiza a base global com dados mais recentes
- *
- * @param {string} cnpj - CNPJ para atualizar
- */
 async function refreshSupplierCNPJ(cnpj) {
   try {
     const cleaned = cleanCNPJ(cnpj);
