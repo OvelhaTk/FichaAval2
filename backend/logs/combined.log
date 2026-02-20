@@ -1,0 +1,652 @@
+[10/02/2026 21:54:02] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 22:37:32] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 23:10:42] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 23:11:18] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[10/02/2026 23:11:30] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 23:11:50] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[10/02/2026 23:21:22] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 23:21:36] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[10/02/2026 23:21:46] WARN: LOGIN FALHA: admin de 127.0.0.1
+[10/02/2026 23:21:50] WARN: LOGIN FALHA: admin de 127.0.0.1
+[10/02/2026 23:26:28] WARN: LOGIN FALHA: admin de 127.0.0.1
+[10/02/2026 23:26:37] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 23:27:22] INFO: Buscando CNPJ 18963002001628 via BrasilAPI...
+[10/02/2026 23:27:23] INFO: CNPJ 18963002001628 salvo na base global via BrasilAPI
+[10/02/2026 23:27:28] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:4ace0f6e-5ae9-42aa-874d-499f1100d4cd by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "details": {
+    "cnpj": "18963002001628",
+    "legalName": "INSTITUTO SOCIAL MAIS SAUDE"
+  }
+}
+[10/02/2026 23:31:42] INFO: CNPJ 18963002001628 encontrado na base global (hit #2)
+[10/02/2026 23:33:14] INFO: Buscando CNPJ 37202552000192 via BrasilAPI...
+[10/02/2026 23:33:15] INFO: CNPJ 37202552000192 salvo na base global via BrasilAPI
+[10/02/2026 23:33:19] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "cnpj": "37202552000192",
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA"
+  }
+}
+[10/02/2026 23:58:36] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[10/02/2026 23:58:40] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[10/02/2026 23:58:55] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA",
+    "tradeName": "CASH TIME PAY",
+    "address": "rua teste",
+    "city": "GOIANIA",
+    "state": "GO",
+    "zipCode": null,
+    "phone": "6211111111",
+    "email": null,
+    "contactName": null
+  }
+}
+[10/02/2026 23:59:11] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA",
+    "tradeName": "CASH TIME PAY",
+    "address": "adaawaf",
+    "city": "GOIANIA",
+    "state": "GO",
+    "zipCode": null,
+    "phone": "6211111111",
+    "email": null,
+    "contactName": null
+  }
+}
+[11/02/2026 00:07:50] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:17ad1ec7-e653-4518-a857-fb9d626921e2 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "17ad1ec7-e653-4518-a857-fb9d626921e2",
+  "details": {
+    "invoiceNumber": "18"
+  }
+}
+[11/02/2026 00:20:17] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA",
+    "tradeName": "CASH TIME PAY",
+    "address": "6456+541",
+    "city": "GOIANIA",
+    "state": "GO",
+    "zipCode": null,
+    "phone": "6211111111",
+    "email": null,
+    "contactName": null
+  }
+}
+[11/02/2026 00:21:08] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "18",
+  "justification": "[DUPLICADA] nova nota do fornecedor"
+}
+[11/02/2026 00:21:08] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:08] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:13] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "18",
+  "justification": "[DUPLICADA] nova nota do fornecedor"
+}
+[11/02/2026 00:21:13] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:13] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:14] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "18",
+  "justification": "[DUPLICADA] nova nota do fornecedor"
+}
+[11/02/2026 00:21:14] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:14] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:14] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "18",
+  "justification": "[DUPLICADA] nova nota do fornecedor"
+}
+[11/02/2026 00:21:14] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:14] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:15] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "18",
+  "justification": "[DUPLICADA] nova nota do fornecedor"
+}
+[11/02/2026 00:21:15] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:21:15] ERROR: Erro ao criar avaliacao
+{
+  "error": "\nInvalid `prisma.evaluationRecord.create()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\evaluations\\evaluation.service.js:435:50\n\n  432 }\n  433 \n  434 // Criar o registro\n→ 435 const record = await prisma.evaluationRecord.create(\nUnique constraint failed on the fields: (`tenant_id`,`supplier_id`,`invoice_number`)"
+}
+[11/02/2026 00:25:09] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4ace0f6e-5ae9-42aa-874d-499f1100d4cd",
+  "invoiceNumber": "18",
+  "justification": "[DUPLICADA] nota do fornecedor"
+}
+[11/02/2026 00:25:09] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:3ab407ee-8326-4060-a551-e24545650d28 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "3ab407ee-8326-4060-a551-e24545650d28",
+  "details": {
+    "invoiceNumber": "18"
+  }
+}
+[11/02/2026 00:38:23] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 00:38:23] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 00:39:52] INFO: Buscando CNPJ 60701190000104 via BrasilAPI...
+[11/02/2026 00:39:53] INFO: CNPJ 60701190000104 salvo na base global via BrasilAPI
+[11/02/2026 00:39:58] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:ec768c34-47f9-4dca-b6ba-9fe54adbd11e by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "ec768c34-47f9-4dca-b6ba-9fe54adbd11e",
+  "details": {
+    "cnpj": "60701190000104",
+    "legalName": "ITAU UNIBANCO S.A."
+  }
+}
+[11/02/2026 00:40:33] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA",
+    "tradeName": "CASH TIME PAY",
+    "address": null,
+    "city": "GOIANIA",
+    "state": "GO",
+    "zipCode": null,
+    "phone": "6589984",
+    "email": null,
+    "contactName": null
+  }
+}
+[11/02/2026 00:40:39] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA",
+    "tradeName": "CASH TIME PAY",
+    "address": "6546+4",
+    "city": "GOIANIA",
+    "state": "GO",
+    "zipCode": null,
+    "phone": "6589984",
+    "email": null,
+    "contactName": null
+  }
+}
+[11/02/2026 00:40:43] INFO: AUDIT: [SUPPLIER_UPDATED] Supplier:ac69498b-d81d-4441-b19a-8e07fb4a842c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_UPDATED",
+  "entity": "Supplier",
+  "entityId": "ac69498b-d81d-4441-b19a-8e07fb4a842c",
+  "details": {
+    "legalName": "CASH TIME PAY PRODUTOS E SERVICOS DIGITAIS LTDA",
+    "tradeName": "CASH TIME PAY",
+    "address": null,
+    "city": "GOIANIA",
+    "state": "GO",
+    "zipCode": null,
+    "phone": "6589984",
+    "email": null,
+    "contactName": null
+  }
+}
+[11/02/2026 00:41:22] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:ca76096f-db02-4012-9e46-eed8b3985135 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "ca76096f-db02-4012-9e46-eed8b3985135",
+  "details": {
+    "invoiceNumber": "20"
+  }
+}
+[11/02/2026 00:44:29] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 00:44:29] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 00:54:57] INFO: AUDIT: [USER_UPDATED] User:5d775681-1a7f-427c-b69a-ab5b903d185c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "5d775681-1a7f-427c-b69a-ab5b903d185c",
+  "details": {
+    "fullName": "Usuario Compras",
+    "email": "compras@empresa.local",
+    "role": "PURCHASING",
+    "username": "compras"
+  }
+}
+[11/02/2026 00:55:16] INFO: AUDIT: [USER_UPDATED] User:52d450e2-55a7-4f6c-be4c-ec4ffb5f7514 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "52d450e2-55a7-4f6c-be4c-ec4ffb5f7514",
+  "details": {
+    "fullName": "Usuario Suprimentos",
+    "email": "suprimentos@empresa.local",
+    "role": "SUPPLIES",
+    "username": "suprimentos"
+  }
+}
+[11/02/2026 00:55:21] INFO: AUDIT: [USER_UPDATED] User:ad8c7299-78bc-4243-8a5c-3ac906ce7651 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "ad8c7299-78bc-4243-8a5c-3ac906ce7651",
+  "details": {
+    "fullName": "Usuario Financeiro",
+    "email": "financeiro@empresa.local",
+    "role": "FINANCE",
+    "username": "financeiro"
+  }
+}
+[11/02/2026 00:55:32] INFO: AUDIT: [USER_UPDATED] User:5d775681-1a7f-427c-b69a-ab5b903d185c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "5d775681-1a7f-427c-b69a-ab5b903d185c",
+  "details": {
+    "fullName": "Usuario Compras",
+    "email": "compras@empresa.local",
+    "role": "PURCHASING",
+    "username": "compras"
+  }
+}
+[11/02/2026 00:55:53] WARN: LOGIN FALHA: suprimentos de 127.0.0.1
+[11/02/2026 00:56:05] WARN: LOGIN FALHA: financeiro@empresa.local de 127.0.0.1
+[11/02/2026 00:56:17] WARN: LOGIN FALHA: financeiro de 127.0.0.1
+[11/02/2026 00:56:31] INFO: AUDIT: [USER_UPDATED] User:ad8c7299-78bc-4243-8a5c-3ac906ce7651 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "ad8c7299-78bc-4243-8a5c-3ac906ce7651",
+  "details": {
+    "fullName": "Usuario Financeiro",
+    "email": "financeiro@empresa.local",
+    "role": "FINANCE",
+    "username": "financeiro"
+  }
+}
+[11/02/2026 00:56:43] WARN: LOGIN FALHA: financeiro de 127.0.0.1
+[11/02/2026 00:57:00] INFO: AUDIT: [USER_UPDATED] User:52d450e2-55a7-4f6c-be4c-ec4ffb5f7514 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "52d450e2-55a7-4f6c-be4c-ec4ffb5f7514",
+  "details": {
+    "fullName": "Usuario Suprimentos",
+    "email": "suprimentos@empresa.local",
+    "role": "SUPPLIES",
+    "username": "suprimentos"
+  }
+}
+[11/02/2026 00:58:03] INFO: AUDIT: [USER_UPDATED] User:52d450e2-55a7-4f6c-be4c-ec4ffb5f7514 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "USER_UPDATED",
+  "entity": "User",
+  "entityId": "52d450e2-55a7-4f6c-be4c-ec4ffb5f7514",
+  "details": {
+    "fullName": "Usuario Suprimentos",
+    "email": "suprimentos@empresa.local",
+    "role": "SUPPLIES",
+    "username": "suprimentos"
+  }
+}
+[11/02/2026 00:58:10] WARN: LOGIN FALHA: suprimentos de 127.0.0.1
+[11/02/2026 00:58:20] WARN: LOGIN FALHA: suprimentos de 127.0.0.1
+[11/02/2026 00:58:46] WARN: LOGIN FALHA: suprimentos de 127.0.0.1
+[11/02/2026 10:47:22] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[11/02/2026 10:47:29] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[11/02/2026 10:48:42] INFO: Buscando CNPJ 18465451000160 via BrasilAPI...
+[11/02/2026 10:48:43] INFO: CNPJ 18465451000160 salvo na base global via BrasilAPI
+[11/02/2026 10:48:50] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:55152b98-8ff1-4e3c-9fbf-8355fe79cae3 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "55152b98-8ff1-4e3c-9fbf-8355fe79cae3",
+  "details": {
+    "cnpj": "18465451000160",
+    "legalName": "AUTO POSTO BARRIGA VERDE LTDA"
+  }
+}
+[11/02/2026 10:49:19] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:d1fb3073-f909-4bba-9147-085e5a08ab26 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "d1fb3073-f909-4bba-9147-085e5a08ab26",
+  "details": {
+    "invoiceNumber": "4142"
+  }
+}
+[11/02/2026 10:49:34] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:c7902180-332b-4c6e-929a-f59d1630de7c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "c7902180-332b-4c6e-929a-f59d1630de7c",
+  "details": {
+    "invoiceNumber": "4142"
+  }
+}
+[11/02/2026 10:49:59] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "55152b98-8ff1-4e3c-9fbf-8355fe79cae3",
+  "invoiceNumber": "4142",
+  "justification": "[DUPLICADA] nota fiscal"
+}
+[11/02/2026 10:49:59] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:be16bd65-9ddc-4f9f-b916-402bba2ee26b by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "be16bd65-9ddc-4f9f-b916-402bba2ee26b",
+  "details": {
+    "invoiceNumber": "4142"
+  }
+}
+[11/02/2026 10:50:03] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 10:50:03] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 10:50:21] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-01T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-28T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 10:50:21] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-01T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-28T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 12:11:04] INFO: AUDIT: [STAGE_EVALUATED_SUPPLIES] EvaluationRecord:c7902180-332b-4c6e-929a-f59d1630de7c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "STAGE_EVALUATED_SUPPLIES",
+  "entity": "EvaluationRecord",
+  "entityId": "c7902180-332b-4c6e-929a-f59d1630de7c",
+  "details": {
+    "stage": "SUPPLIES",
+    "averageScore": 4
+  }
+}
+[11/02/2026 12:11:09] INFO: AUDIT: [STAGE_EVALUATED_PURCHASING] EvaluationRecord:c7902180-332b-4c6e-929a-f59d1630de7c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "STAGE_EVALUATED_PURCHASING",
+  "entity": "EvaluationRecord",
+  "entityId": "c7902180-332b-4c6e-929a-f59d1630de7c",
+  "details": {
+    "stage": "PURCHASING",
+    "averageScore": 3.5
+  }
+}
+[11/02/2026 12:11:17] INFO: AUDIT: [STAGE_EVALUATED_FINANCE] EvaluationRecord:c7902180-332b-4c6e-929a-f59d1630de7c by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "STAGE_EVALUATED_FINANCE",
+  "entity": "EvaluationRecord",
+  "entityId": "c7902180-332b-4c6e-929a-f59d1630de7c",
+  "details": {
+    "stage": "FINANCE",
+    "averageScore": 5
+  }
+}
+[11/02/2026 12:12:25] INFO: AUDIT: [FIELD_CREATED] FormField:3754cb3f-32b6-4380-9bb9-008c59837860 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FIELD_CREATED",
+  "entity": "FormField",
+  "entityId": "3754cb3f-32b6-4380-9bb9-008c59837860",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "fieldKey": "estado_da_caixa",
+    "fieldType": "RATING_SCALE"
+  }
+}
+[11/02/2026 12:12:33] INFO: AUDIT: [SECTION_CREATED] FormSection:0d15bcd1-c4be-448e-9884-c975a5fc771a by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SECTION_CREATED",
+  "entity": "FormSection",
+  "entityId": "0d15bcd1-c4be-448e-9884-c975a5fc771a",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "name": "Suprimentos"
+  }
+}
+[11/02/2026 12:13:17] INFO: AUDIT: [SECTION_CREATED] FormSection:b98fc10b-a177-4a4e-8755-cf0789349e1d by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SECTION_CREATED",
+  "entity": "FormSection",
+  "entityId": "b98fc10b-a177-4a4e-8755-cf0789349e1d",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "name": "5"
+  }
+}
+[11/02/2026 12:13:25] INFO: AUDIT: [FIELD_CREATED] FormField:a40a8ea0-2e3c-43ba-8387-533a354198fb by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FIELD_CREATED",
+  "entity": "FormField",
+  "entityId": "a40a8ea0-2e3c-43ba-8387-533a354198fb",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "fieldKey": "6654",
+    "fieldType": "SHORT_TEXT"
+  }
+}
+[11/02/2026 12:13:42] INFO: AUDIT: [FIELD_CREATED] FormField:66b488d8-536d-4220-a836-35cddbba02cc by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FIELD_CREATED",
+  "entity": "FormField",
+  "entityId": "66b488d8-536d-4220-a836-35cddbba02cc",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "fieldKey": "65",
+    "fieldType": "SHORT_TEXT"
+  }
+}
+[11/02/2026 12:13:59] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 12:13:59] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 12:14:02] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"c7902180-332b-4c6e-929a-f59d1630de7c\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 12:14:02] ERROR: Erro ao gerar PDF
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findFirst()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:223:50\n\n  220 async function generateRecordPDF(tenantId, recordId) {\n  221   try {\n  222     // Buscar registro completo\n→ 223     const record = await prisma.evaluationRecord.findFirst({\n            where: {\n              id: \"c7902180-332b-4c6e-929a-f59d1630de7c\",\n              tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n              deletedAt: null\n            },\n            include: {\n              supplier: true,\n              createdBy: {\n                select: {\n                  fullName: true,\n                  role: true\n                }\n              },\n              stageEvaluations: {\n                where: {\n                  deletedAt: null\n                },\n                orderBy: {\n                  createdAt: \"asc\"\n                },\n                include: {\n                  evaluator: {\n                  ~~~~~~~~~\n                    select: {\n                      fullName: true,\n                      role: true\n                    }\n                  },\n          ?       suppliesUser?: true,\n          ?       evaluationRecord?: true\n                }\n              },\n              comments: {\n                include: {\n                  user: {\n                    select: {\n                      fullName: true\n                    }\n                  }\n                }\n              },\n              incidents: true\n            }\n          })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 16:26:18] INFO: Logout realizado: user abc0ada2-b236-4fa7-90e3-47765c387154
+[11/02/2026 16:26:26] INFO: LOGIN SUCESSO: admin de 127.0.0.1
+[11/02/2026 16:27:26] INFO: Buscando CNPJ 24670198000189 via BrasilAPI...
+[11/02/2026 16:27:26] INFO: CNPJ 24670198000189 salvo na base global via BrasilAPI
+[11/02/2026 16:27:28] INFO: AUDIT: [SUPPLIER_CREATED] Supplier:4480512b-d8a5-4640-a212-b41ca24467e5 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "SUPPLIER_CREATED",
+  "entity": "Supplier",
+  "entityId": "4480512b-d8a5-4640-a212-b41ca24467e5",
+  "details": {
+    "cnpj": "24670198000189",
+    "legalName": "AUTO POSTO SUPER SOL LTDA"
+  }
+}
+[11/02/2026 16:27:53] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:8062d079-6c9c-4b50-ac27-d99cf2140f3f by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "8062d079-6c9c-4b50-ac27-d99cf2140f3f",
+  "details": {
+    "invoiceNumber": "21"
+  }
+}
+[11/02/2026 16:28:20] INFO: Criando registro duplicado (justificado)
+{
+  "supplierId": "4480512b-d8a5-4640-a212-b41ca24467e5",
+  "invoiceNumber": "21",
+  "justification": "[DUPLICADA] aposdjpajda"
+}
+[11/02/2026 16:28:20] INFO: AUDIT: [EVALUATION_CREATED] EvaluationRecord:9d496c97-ff9e-4047-86d9-6ac04a702f0b by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "EVALUATION_CREATED",
+  "entity": "EvaluationRecord",
+  "entityId": "9d496c97-ff9e-4047-86d9-6ac04a702f0b",
+  "details": {
+    "invoiceNumber": "21"
+  }
+}
+[11/02/2026 16:28:45] INFO: AUDIT: [FIELD_CREATED] FormField:a397436b-4381-4a75-bec7-780635b1d382 by user:abc0ada2-b236-4fa7-90e3-47765c387154
+{
+  "audit": true,
+  "userId": "abc0ada2-b236-4fa7-90e3-47765c387154",
+  "action": "FIELD_CREATED",
+  "entity": "FormField",
+  "entityId": "a397436b-4381-4a75-bec7-780635b1d382",
+  "details": {
+    "formId": "6faab792-04ce-40ce-aed7-6069c899ddf0",
+    "fieldKey": "3615651",
+    "fieldType": "SHORT_TEXT"
+  }
+}
+[11/02/2026 16:28:52] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}
+[11/02/2026 16:28:52] ERROR: Erro ao gerar Excel
+{
+  "error": "\nInvalid `prisma.evaluationRecord.findMany()` invocation in\nC:\\projetos\\avaliacao-fornecedores\\backend\\src\\modules\\reports\\report.service.js:43:51\n\n  40 }\n  41 \n  42 // Buscar dados\n→ 43 const records = await prisma.evaluationRecord.findMany({\n       where: {\n         tenantId: \"550e8400-e29b-41d4-a716-446655440000\",\n         deletedAt: null,\n         createdAt: {\n           gte: new Date(\"2026-01-12T00:00:00.000Z\"),\n           lte: new Date(\"2026-02-11T03:59:59.999Z\")\n         }\n       },\n       include: {\n         supplier: true,\n         createdBy: {\n           select: {\n             fullName: true,\n             role: true\n           }\n         },\n         stageEvaluations: {\n           where: {\n             deletedAt: null\n           },\n           include: {\n             evaluator: {\n             ~~~~~~~~~\n               select: {\n                 fullName: true,\n                 role: true\n               }\n             },\n     ?       suppliesUser?: true,\n     ?       evaluationRecord?: true\n           }\n         },\n         incidents: true\n       },\n       orderBy: {\n         createdAt: \"desc\"\n       }\n     })\n\nUnknown field `evaluator` for include statement on model `StageEvaluation`. Available options are marked with ?."
+}

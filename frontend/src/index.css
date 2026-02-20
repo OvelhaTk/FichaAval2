@@ -1,0 +1,326 @@
+/* ============================================
+   ESTILOS GLOBAIS - LIGHT & DARK MODE
+   As cores vem do banco (tenant) + tema
+   ============================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variaveis CSS - LIGHT MODE (padrao) */
+:root {
+  --color-primary: #1E40AF;
+  --color-primary-50: #EFF6FF;
+  --color-primary-100: #DBEAFE;
+  --color-primary-200: #BFDBFE;
+  --color-primary-300: #93C5FD;
+  --color-primary-400: #60A5FA;
+  --color-primary-500: #3B82F6;
+  --color-primary-600: #2563EB;
+  --color-primary-700: #1D4ED8;
+  --color-primary-800: #1E40AF;
+  --color-primary-900: #1E3A5F;
+  --color-secondary: #1E3A5F;
+
+  /* Cores de superficie */
+  --bg-primary: #F9FAFB;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-header: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-hover: #F3F4F6;
+  --bg-dropdown: #FFFFFF;
+  --bg-modal: #FFFFFF;
+  --bg-tooltip: #1F2937;
+
+  /* Cores de texto */
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --text-inverse: #FFFFFF;
+  --text-link: #2563EB;
+
+  /* Bordas */
+  --border-color: #E5E7EB;
+  --border-light: #F3F4F6;
+  --border-focus: var(--color-primary);
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Variaveis CSS - DARK MODE */
+.dark {
+  --bg-primary: #0F172A;
+  --bg-card: #1E293B;
+  --bg-sidebar: #162032;
+  --bg-header: #1E293B;
+  --bg-input: #1E293B;
+  --bg-hover: #283548;
+  --bg-dropdown: #1E293B;
+  --bg-modal: #1E293B;
+  --bg-tooltip: #475569;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0F172A;
+  --text-link: #60A5FA;
+
+  --border-color: #334155;
+  --border-light: #1E293B;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* Animacoes */
+@layer utilities {
+  .animate-fade-in { animation: fadeIn 0.3s ease-in-out; }
+  .animate-slide-up { animation: slideUp 0.3s ease-out; }
+  .animate-slide-down { animation: slideDown 0.3s ease-out; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   COMPONENTES CUSTOMIZADOS (Light + Dark)
+   ============================================ */
+@layer components {
+  /* CARDS */
+  .card {
+    @apply rounded-xl p-6 transition-all duration-300;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .card-compact {
+    @apply rounded-lg p-4 transition-all duration-300;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  /* BOTOES */
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-sm active:scale-[0.98];
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+  }
+  .btn-secondary:hover {
+    background-color: var(--bg-hover);
+  }
+  .btn-danger {
+    @apply bg-danger text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 active:scale-[0.98];
+  }
+  .btn-success {
+    @apply bg-success text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98];
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  /* INPUTS */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    --tw-ring-color: var(--color-primary);
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    border-color: var(--color-primary);
+  }
+
+  .label-field {
+    @apply block text-sm font-medium mb-1.5;
+    color: var(--text-secondary);
+  }
+
+  /* SELECT */
+  .select-field {
+    @apply w-full px-4 py-2.5 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:border-transparent appearance-none;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    --tw-ring-color: var(--color-primary);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+
+  /* BADGES */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success { @apply badge bg-green-100 text-green-800; }
+  .badge-warning { @apply badge bg-yellow-100 text-yellow-800; }
+  .badge-danger { @apply badge bg-red-100 text-red-800; }
+  .badge-info { @apply badge bg-blue-100 text-blue-800; }
+  .badge-neutral { @apply badge bg-gray-100 text-gray-800; }
+
+  .dark .badge-success { @apply bg-green-900/40 text-green-300; }
+  .dark .badge-warning { @apply bg-yellow-900/40 text-yellow-300; }
+  .dark .badge-danger { @apply bg-red-900/40 text-red-300; }
+  .dark .badge-info { @apply bg-blue-900/40 text-blue-300; }
+  .dark .badge-neutral { @apply bg-slate-700 text-slate-300; }
+
+  /* TITULOS */
+  .page-title {
+    @apply text-2xl font-bold;
+    color: var(--text-primary);
+  }
+  .page-subtitle {
+    @apply text-sm mt-1;
+    color: var(--text-secondary);
+  }
+
+  /* TABELAS */
+  .table-container {
+    @apply rounded-xl overflow-hidden transition-all duration-300;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+  .table-header {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider;
+    color: var(--text-secondary);
+    background-color: var(--bg-hover);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .table-cell {
+    @apply px-4 py-3 text-sm;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .table-row-hover:hover {
+    background-color: var(--bg-hover);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background-color: var(--bg-sidebar);
+    border-color: var(--border-color);
+  }
+
+  /* MODAIS */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+  .modal-content {
+    @apply rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto w-full;
+    background-color: var(--bg-modal);
+    border: 1px solid var(--border-color);
+  }
+
+  /* DROPDOWN */
+  .dropdown-menu {
+    @apply rounded-xl shadow-lg py-2 z-50 animate-fade-in;
+    background-color: var(--bg-dropdown);
+    border: 1px solid var(--border-color);
+  }
+  .dropdown-item {
+    @apply flex items-center gap-3 w-full px-4 py-2.5 text-sm transition-colors;
+    color: var(--text-primary);
+  }
+  .dropdown-item:hover {
+    background-color: var(--bg-hover);
+  }
+
+  /* SEPARADOR */
+  .divider {
+    border-color: var(--border-color);
+  }
+
+  /* STAT CARD */
+  .stat-card {
+    @apply card flex items-center gap-4;
+  }
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  }
+  .stat-value {
+    @apply text-2xl font-bold;
+    color: var(--text-primary);
+  }
+  .stat-label {
+    @apply text-sm;
+    color: var(--text-secondary);
+  }
+
+  /* SKELETON LOADING */
+  .skeleton {
+    @apply rounded-lg animate-pulse;
+    background-color: var(--bg-hover);
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: white !important; color: black !important; }
+  .card { box-shadow: none; border: 1px solid #e5e7eb; }
+}
+
+/* Transicao suave ao trocar tema */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+/* Excluir animacoes de transform e opacity da transicao global */
+button, a, input, select, textarea {
+  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
+}
